@@ -8,7 +8,8 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="container">
+  <canvas id="arcane-bg" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;"></canvas>
+  <div class="container" style="position:relative;z-index:1;">
     <header>
       <div class="brand">
         <img src="logo-heidi.png" alt="Heidi Seckman Emblem" class="brand-logo" />
@@ -57,8 +58,8 @@
             <p class="spec-line"><strong>Verified Metric:</strong> Live browser-playable build with real-time FPS &amp; ms profiler • 0 external dependencies</p>
             <div class="tags"><span class="tag">JavaScript (ES6+)</span><span class="tag">HTML5 Canvas</span><span class="tag">Game Loop &amp; HUD</span><span class="tag">State Machine</span></div>
             <div class="card-links">
-              <a href="https://heidiseckman.github.io/raid-trainer/" target="_blank" rel="noopener">Play Live Build →</a> &nbsp;•&nbsp;
-              <a href="https://github.com/HeidiSeckman/raid-trainer.git" target="_blank" rel="noopener">GitHub Repo →</a>
+              <a href="https://github.io" target="_blank" rel="noopener">Play Live Build →</a> &nbsp;•&nbsp;
+              <a href="https://github.com" target="_blank" rel="noopener">GitHub Repo →</a>
             </div>
           </div>
         </article>
@@ -135,37 +136,27 @@
         });
       });
     });
+    const bg = document.getElementById("arcane-bg");
+    const bctx = bg.getContext("2d");
+    let w, h, motes = [];
+    function resizeBg() { w = bg.width = window.innerWidth; h = bg.height = window.innerHeight; }
+    window.addEventListener("resize", resizeBg); resizeBg();
+    for (let i = 0; i < 65; i++) {
+      motes.push({ x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 2.4, vy: 0.25 + Math.random() * 0.65, vx: (Math.random() - 0.5) * 0.35, gold: Math.random() > 0.45, a: 0.25 + Math.random() * 0.65 });
+    }
+    function drawBg() {
+      bctx.clearRect(0, 0, w, h);
+      motes.forEach(m => {
+        m.y -= m.vy; m.x += m.vx;
+        if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
+        bctx.beginPath(); bctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        bctx.fillStyle = m.gold ? `rgba(248, 183, 0, ${m.a})` : `rgba(0, 174, 255, ${m.a})`;
+        bctx.shadowBlur = 10; bctx.shadowColor = m.gold ? "#F8B700" : "#00AEFF";
+        bctx.fill();
+      });
+      requestAnimationFrame(drawBg);
+    }
+    drawBg();
   </script>
-  <canvas id="arcane-bg"></canvas>
-<script>
-  const bg = document.getElementById("arcane-bg");
-  const bctx = bg.getContext("2d");
-  let w, h, motes = [];
-  function resizeBg() { w = bg.width = window.innerWidth; h = bg.height = window.innerHeight; }
-  window.addEventListener("resize", resizeBg); resizeBg();
-  for (let i = 0; i < 65; i++) {
-    motes.push({
-      x: Math.random() * w, y: Math.random() * h,
-      r: 1 + Math.random() * 2.4,
-      vy: 0.25 + Math.random() * 0.65,
-      vx: (Math.random() - 0.5) * 0.35,
-      gold: Math.random() > 0.45,
-      a: 0.25 + Math.random() * 0.65
-    });
-  }
-  function drawBg() {
-    bctx.clearRect(0, 0, w, h);
-    motes.forEach(m => {
-      m.y -= m.vy; m.x += m.vx;
-      if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
-      bctx.beginPath(); bctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-      bctx.fillStyle = m.gold ? `rgba(248, 183, 0, ${m.a})` : `rgba(0, 174, 255, ${m.a})`;
-      bctx.shadowBlur = 10; bctx.shadowColor = m.gold ? "#F8B700" : "#00AEFF";
-      bctx.fill();
-    });
-    requestAnimationFrame(drawBg);
-  }
-  drawBg();
-</script>
 </body>
 </html>
