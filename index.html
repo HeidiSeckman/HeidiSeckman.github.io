@@ -35,10 +35,10 @@
       </div>
     </section>
 
-    <section id="projects">
+    <section id="projects" class="section">
       <div class="section-header">
         <h2>Featured Game Engineering Projects</h2>
-        <div class="filters">
+        <div class="filter-bar">
           <button class="filter-btn active" data-filter="all">All Game Projects</button>
           <button class="filter-btn" data-filter="ui-companion">Game UI &amp; Companion Apps</button>
           <button class="filter-btn" data-filter="cpp-systems">C++ &amp; Gameplay Systems</button>
@@ -46,6 +46,7 @@
       </div>
 
       <div class="projects-grid">
+        <!-- Live Playable Build: Raid Mechanics & Cooldown Trainer -->
         <article class="card" data-category="cpp-systems">
           <div class="card-media">
             <svg width="92" height="92" viewBox="0 0 92 92" fill="none" xmlns="http://w3.org" aria-label="Raid Trainer Emblem">
@@ -68,11 +69,12 @@
               <span class="tag">State Machine</span>
             </div>
             <div class="card-links">
-              <a href="https://github.io" target="_blank" rel="noopener">Play Live Build →</a> &nbsp;•&nbsp;
+              <a href="https://github.io" target="_blank" rel="noopener">Play Live Build →</a>
               <a href="https://github.com" target="_blank" rel="noopener">GitHub Repo →</a>
             </div>
           </div>
         </article>
+        <!-- Project 1: RaidReady -->
         <article class="card" data-category="ui-companion">
           <div class="card-media">
             <img src="logo-raidready.png" alt="RaidReady Emblem" />
@@ -95,6 +97,7 @@
           </div>
         </article>
 
+        <!-- Project 2: Azeroth Pulse & VaultSync -->
         <article class="card" data-category="ui-companion">
           <div class="card-media">
             <img src="logo-azeroth-pulse.png" alt="Azeroth Pulse Emblem" />
@@ -117,6 +120,7 @@
           </div>
         </article>
 
+        <!-- Project 3: Spellweave Engine -->
         <article class="card" data-category="cpp-systems">
           <div class="card-media">
             <img src="logo-spellweave.png" alt="Spellweave Engine Emblem" />
@@ -140,3 +144,83 @@
         </article>
       </div>
     </section>
+    <section id="specs" class="section">
+      <h2>Inspect Character // Technical Specs</h2>
+      <div class="specs-grid">
+        <div class="spec-box">
+          <h3>Primary Attributes</h3>
+          <ul>
+            <li>C++ (Systems &amp; Game Loops)</li>
+            <li>Lua &amp; XML (In-Game HUD / UI)</li>
+            <li>Swift (Native iOS Companion)</li>
+            <li>Kotlin (Native Android Companion)</li>
+          </ul>
+        </div>
+        <div class="spec-box">
+          <h3>Secondary Stats</h3>
+          <ul>
+            <li>Battle.net Game Data &amp; Profile APIs</li>
+            <li>OAuth 2.0 &amp; RESTful Services</li>
+            <li>Data Structures &amp; Algorithms</li>
+            <li>Memory &amp; Frame-Time Profiling</li>
+          </ul>
+        </div>
+        <div class="spec-box">
+          <h3>Tools &amp; Engines</h3>
+          <ul>
+            <li>Git &amp; GitHub Workflows</li>
+            <li>SDL2 / Unreal Engine / Unity (C#)</li>
+            <li>CoreData / SQLite Persistence</li>
+            <li>CurseForge &amp; Wago.io Live-Ops</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Coursework &amp; Game Tools</h2>
+      <div class="tools-grid">
+        <div class="tool-card">
+          <span class="tool-tag">FULL SAIL LAB • C++ / UI</span>
+          <h3>AetherHUD Profiler</h3>
+          <p>Lightweight desktop overlay tracking real-time frame times, memory allocation, and latency against 60/120FPS budgets.</p>
+        </div>
+        <div class="tool-card">
+          <span class="tool-tag">FULL SAIL LAB • C++20</span>
+          <h3>LootLedger</h3>
+          <p>Monte Carlo raid drop-rate simulator and MMO auction economy analyzer powered by custom C++ hash maps and priority queues.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section about-box">
+      <h2>About Me</h2>
+      <p>
+        Playing massive online worlds like <em>World of Warcraft</em> sparked my passion for how responsive interfaces,
+        deterministic combat math, and live companion ecosystems keep millions of players connected. Starting January 2027,
+        I am pursuing an accelerated A.S. in Computer Science &amp; B.S. in Mobile Development at Full Sail University
+        (graduating early 2029) while building open-source game UI tools, C++ combat simulations, and native mobile
+        companion apps remotely from Portsmouth, Ohio.
+      </p>
+    </section>
+
+    <footer>
+      <p>Heidi Seckman • Portsmouth, OH • 100% Remote U.S. Game Engineering Portfolio</p>
+      <p class="disclaimer">World of Warcraft and Battle.net are trademarks of Blizzard Entertainment, Inc. Independent, non-commercial developer portfolio.</p>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        document.querySelectorAll(".card").forEach(card => {
+          card.style.display = (filter === "all" || card.dataset.category === filter) ? "" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
