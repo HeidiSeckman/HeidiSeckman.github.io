@@ -176,3 +176,15 @@ h2 { font-size: 1.65rem; color: #FFFFFF; letter-spacing: 0.3px; }
 .about-text { max-width: 780px; color: var(--muted); font-size: 1.02rem; }
 footer { padding: 2rem 0 3rem; text-align: center; color: var(--muted); font-size: 0.9rem; }
 .disclaimer { font-size: 0.8rem; margin-top: 0.4rem; opacity: 0.75; }
+#arcane-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(0, 174, 255, 0.16) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 80%, rgba(248, 183, 0, 0.12) 0%, transparent 50%),
+    #070A12;
+}
