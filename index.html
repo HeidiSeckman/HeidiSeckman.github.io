@@ -3,57 +3,224 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raid Mechanics & Cooldown Trainer | Heidi Seckman</title>
+  <title>Heidi Seckman | Game UI, Live-Service &amp; C++ Systems Engineer</title>
+  <link rel="icon" type="image/png" href="logo-heidi.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="hud-shell">
-    <header class="top-bar">
-      <div class="brand">⚔️ RAID TRAINER <span class="tag" id="diff-badge">HEROIC</span></div>
-      <div class="telemetry">
-        <span>FPS: <strong id="fps-val">60</strong></span>
-        <span>FRAME: <strong id="ms-val">16.6ms</strong></span>
-        <span>DPS: <strong id="dps-val">0</strong></span>
-        <span>TIME: <strong id="time-val">0.0s</strong></span>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="logo-heidi.png" alt="Heidi Seckman Emblem" class="brand-logo" />
+        <span>HEIDI SECKMAN // DEV</span>
       </div>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#specs">Technical Specs</a>
+        <a href="#about">About</a>
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      </nav>
     </header>
-    <div class="boss-frame">
-      <div class="boss-header">
-        <span class="boss-name">VEXARION, VOID ARCHITECT</span>
-        <span id="boss-hp-text">100%</span>
+
+    <section class="hero">
+      <div class="badge">Portsmouth, OH • Open to 100% Remote (US)</div>
+      <h1>Game UI, Live-Service Systems &amp; <span>C++ Gameplay Engineer</span></h1>
+      <p>
+        Building low-latency in-game interfaces in Lua &amp; XML, deterministic C++ combat simulators,
+        and native iOS/Android game companion apps powered by live game APIs.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">Explore Game Builds</a>
+        <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-secondary">View GitHub Profile</a>
       </div>
-      <div class="hp-bar"><div id="boss-hp-fill"></div></div>
-      <div class="cast-wrap" id="cast-wrap">
-        <div id="cast-fill"></div>
-        <span id="cast-label">CASTING: VOID CATACLYSM (PRESS [2] TO INTERRUPT!)</span>
-      </div>
-    </div>
-    <div class="arena-wrap">
-      <canvas id="arena" width="760" height="420"></canvas>
-      <div id="overlay" class="overlay">
-        <h1 id="overlay-title">ARCANE RAID SIMULATOR</h1>
-        <p id="overlay-sub">Move with <strong>WASD / Arrows</strong>. Dodge void zones. Interrupt casts with <strong>[2]</strong>.</p>
-        <div id="stats-box" class="stats-box"></div>
-        <div class="diff-row">
-          <button class="diff-btn" data-diff="normal">NORMAL</button>
-          <button class="diff-btn active" data-diff="heroic">HEROIC</button>
-          <button class="diff-btn" data-diff="mythic">MYTHIC</button>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-header">
+        <h2>Featured Game Engineering Projects</h2>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All Game Projects</button>
+          <button class="filter-btn" data-filter="ui-companion">Game UI &amp; Companion Apps</button>
+          <button class="filter-btn" data-filter="cpp-systems">C++ &amp; Gameplay Systems</button>
         </div>
-        <button id="start-btn">ENTER ENCOUNTER</button>
       </div>
-    </div>
-    <footer class="action-bar">
-      <div class="player-hp">
-        <span>PLAYER HP: <strong id="player-hp-text">100 / 100</strong></span>
-        <div class="hp-bar player"><div id="player-hp-fill"></div></div>
+
+      <div class="projects-grid">
+        <!-- Live Playable Build: Raid Mechanics & Cooldown Trainer -->
+        <article class="card" data-category="cpp-systems">
+          <div class="card-media">
+            <svg width="92" height="92" viewBox="0 0 92 92" fill="none" xmlns="http://w3.org" aria-label="Raid Trainer Emblem">
+              <circle cx="46" cy="46" r="38" stroke="#F8B700" stroke-width="2.5" fill="#0B0F19"/>
+              <circle cx="46" cy="46" r="24" stroke="#00AEFF" stroke-width="2" stroke-dasharray="6 4"/>
+              <path d="M46 20L52 46L46 72L40 46L46 20Z" fill="#00AEFF"/>
+              <circle cx="46" cy="46" r="6" fill="#F8B700"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="status-tag">Live Playable Build • Shipped 2026</div>
+            <h3>Raid Mechanics &amp; Cooldown Trainer</h3>
+            <p class="spec-line"><strong>Problem:</strong> Players need muscle-memory practice tracking a 1.5s Global Cooldown (GCD), interrupting boss casts, and dodging telegraphed AoE zones simultaneously.</p>
+            <p class="spec-line"><strong>Solution:</strong> Engineered a 60 FPS delta-time game loop with live frame-time telemetry, radial AoE collision detection, and an off-GCD ability state machine.</p>
+            <p class="spec-line"><strong>Verified Metric:</strong> Live browser-playable build with real-time FPS &amp; ms profiler • 0 external dependencies</p>
+            <div class="tags">
+              <span class="tag">JavaScript (ES6+)</span>
+              <span class="tag">HTML5 Canvas</span>
+              <span class="tag">Game Loop &amp; HUD</span>
+              <span class="tag">State Machine</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.io" target="_blank" rel="noopener">Play Live Build →</a>
+              <a href="https://github.com" target="_blank" rel="noopener">GitHub Repo →</a>
+            </div>
+          </div>
+        </article>
+        <!-- Project 1: RaidReady -->
+        <article class="card" data-category="ui-companion">
+          <div class="card-media">
+            <img src="logo-raidready.png" alt="RaidReady Emblem" />
+          </div>
+          <div class="card-body">
+            <div class="status-tag">In Development • Target: Spring 2027</div>
+            <h3>RaidReady — Mythic+ Cooldown HUD</h3>
+            <p class="spec-line"><strong>Problem:</strong> High-key dungeon groups need sub-second visibility into party interrupts, defensives, and battle-rez timers without frame drops.</p>
+            <p class="spec-line"><strong>Solution:</strong> Event-driven Lua/XML HUD using <code>COMBAT_LOG_EVENT_UNFILTERED</code> and table recycling.</p>
+            <p class="spec-line"><strong>Target Metric:</strong> &lt;1.2 MB memory footprint under heavy combat load.</p>
+            <div class="tags">
+              <span class="tag">Lua</span>
+              <span class="tag">XML</span>
+              <span class="tag">WoW Addon API</span>
+              <span class="tag">Memory Profiling</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com" target="_blank" rel="noopener">GitHub Repo →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Azeroth Pulse & VaultSync -->
+        <article class="card" data-category="ui-companion">
+          <div class="card-media">
+            <img src="logo-azeroth-pulse.png" alt="Azeroth Pulse Emblem" />
+          </div>
+          <div class="card-body">
+            <div class="status-tag">Roadmap Build • Target: 2028</div>
+            <h3>Azeroth Pulse &amp; VaultSync</h3>
+            <p class="spec-line"><strong>Problem:</strong> Players miss time-sensitive WoW Token/Auction House thresholds and lose track of weekly Great Vault progress across alts.</p>
+            <p class="spec-line"><strong>Solution:</strong> Native iOS &amp; Android companion integrating Battle.net OAuth 2.0, local SQLite/CoreData caching, and Lua SavedVariables sync.</p>
+            <p class="spec-line"><strong>Target Metric:</strong> Offline-first state sync with background threshold alerts.</p>
+            <div class="tags">
+              <span class="tag">Swift (iOS)</span>
+              <span class="tag">Kotlin (Android)</span>
+              <span class="tag">Battle.net API</span>
+              <span class="tag">OAuth 2.0</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com" target="_blank" rel="noopener">GitHub Repo →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Spellweave Engine -->
+        <article class="card" data-category="cpp-systems">
+          <div class="card-media">
+            <img src="logo-spellweave.png" alt="Spellweave Engine Emblem" />
+          </div>
+          <div class="card-body">
+            <div class="status-tag">Roadmap Build • Target: 2028</div>
+            <h3>Spellweave Engine — Combat Simulator</h3>
+            <p class="spec-line"><strong>Problem:</strong> MMO combat rotations require deterministic tick evaluation for haste scaling, spell queuing, and tank threat tables.</p>
+            <p class="spec-line"><strong>Solution:</strong> Standalone C++ simulation loop with custom priority-queue spell scheduling, hash-map aura lookups, and real-time frame telemetry.</p>
+            <p class="spec-line"><strong>Target Metric:</strong> Deterministic sub-millisecond simulation ticks with live debug overlay.</p>
+            <div class="tags">
+              <span class="tag">C++</span>
+              <span class="tag">SDL2</span>
+              <span class="tag">Data Structures</span>
+              <span class="tag">Game Loop Architecture</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com" target="_blank" rel="noopener">GitHub Repo →</a>
+            </div>
+          </div>
+        </article>
       </div>
-      <div class="abilities">
-        <div class="ability" id="ab-1"><span class="key">1</span><span class="name">Arcane Strike</span><span class="cd" id="cd-1">READY</span></div>
-        <div class="ability" id="ab-2"><span class="key">2</span><span class="name">Counterspell</span><span class="cd" id="cd-2">READY</span></div>
-        <div class="ability" id="ab-3"><span class="key">3</span><span class="name">Aegis Shield</span><span class="cd" id="cd-3">READY</span></div>
+    </section>
+    <section id="specs" class="section">
+      <h2>Inspect Character // Technical Specs</h2>
+      <div class="specs-grid">
+        <div class="spec-box">
+          <h3>Primary Attributes</h3>
+          <ul>
+            <li>C++ (Systems &amp; Game Loops)</li>
+            <li>Lua &amp; XML (In-Game HUD / UI)</li>
+            <li>Swift (Native iOS Companion)</li>
+            <li>Kotlin (Native Android Companion)</li>
+          </ul>
+        </div>
+        <div class="spec-box">
+          <h3>Secondary Stats</h3>
+          <ul>
+            <li>Battle.net Game Data &amp; Profile APIs</li>
+            <li>OAuth 2.0 &amp; RESTful Services</li>
+            <li>Data Structures &amp; Algorithms</li>
+            <li>Memory &amp; Frame-Time Profiling</li>
+          </ul>
+        </div>
+        <div class="spec-box">
+          <h3>Tools &amp; Engines</h3>
+          <ul>
+            <li>Git &amp; GitHub Workflows</li>
+            <li>SDL2 / Unreal Engine / Unity (C#)</li>
+            <li>CoreData / SQLite Persistence</li>
+            <li>CurseForge &amp; Wago.io Live-Ops</li>
+          </ul>
+        </div>
       </div>
+    </section>
+
+    <section class="section">
+      <h2>Coursework &amp; Game Tools</h2>
+      <div class="tools-grid">
+        <div class="tool-card">
+          <span class="tool-tag">FULL SAIL LAB • C++ / UI</span>
+          <h3>AetherHUD Profiler</h3>
+          <p>Lightweight desktop overlay tracking real-time frame times, memory allocation, and latency against 60/120FPS budgets.</p>
+        </div>
+        <div class="tool-card">
+          <span class="tool-tag">FULL SAIL LAB • C++20</span>
+          <h3>LootLedger</h3>
+          <p>Monte Carlo raid drop-rate simulator and MMO auction economy analyzer powered by custom C++ hash maps and priority queues.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section about-box">
+      <h2>About Me</h2>
+      <p>
+        Playing massive online worlds like <em>World of Warcraft</em> sparked my passion for how responsive interfaces,
+        deterministic combat math, and live companion ecosystems keep millions of players connected. Starting January 2027,
+        I am pursuing an accelerated A.S. in Computer Science &amp; B.S. in Mobile Development at Full Sail University
+        (graduating early 2029) while building open-source game UI tools, C++ combat simulations, and native mobile
+        companion apps remotely from Portsmouth, Ohio.
+      </p>
+    </section>
+
+    <footer>
+      <p>Heidi Seckman • Portsmouth, OH • 100% Remote U.S. Game Engineering Portfolio</p>
+      <p class="disclaimer">World of Warcraft and Battle.net are trademarks of Blizzard Entertainment, Inc. Independent, non-commercial developer portfolio.</p>
     </footer>
   </div>
-  <script src="game.js"></script>
+
+  <script>
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        document.querySelectorAll(".card").forEach(card => {
+          card.style.display = (filter === "all" || card.dataset.category === filter) ? "" : "none";
+        });
+      });
+    });
+  </script>
 </body>
 </html>
