@@ -19,7 +19,7 @@
         <a href="#projects">Projects</a>
         <a href="#specs">Technical Specs</a>
         <a href="#about">About</a>
-        <a href="https://github.com/HeidiSeckman" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </header>
     <section class="hero">
@@ -42,14 +42,7 @@
       </div>
       <div class="projects-grid">
         <article class="card" data-category="cpp-systems">
-          <div class="card-media">
-            <svg width="92" height="92" viewBox="0 0 92 92" fill="none" xmlns="http://w3.org">
-              <circle cx="46" cy="46" r="38" stroke="#F8B700" stroke-width="2.5" fill="#0B0F19"/>
-              <circle cx="46" cy="46" r="24" stroke="#00AEFF" stroke-width="2" stroke-dasharray="6 4"/>
-              <path d="M46 20L52 46L46 72L40 46L46 20Z" fill="#00AEFF"/>
-              <circle cx="46" cy="46" r="6" fill="#F8B700"/>
-            </svg>
-          </div>
+          <div class="card-media"><img src="logo-raid-trainer.png" alt="Raid Mechanics &amp; Cooldown Trainer Emblem" /></div>
           <div class="card-body">
             <div class="status-tag">Live Playable Build • Shipped 2026</div>
             <h3>Raid Mechanics &amp; Cooldown Trainer</h3>
@@ -58,34 +51,28 @@
             <p class="spec-line"><strong>Verified Metric:</strong> Live browser-playable build with real-time FPS &amp; ms profiler • 0 external dependencies</p>
             <div class="tags"><span class="tag">JavaScript (ES6+)</span><span class="tag">HTML5 Canvas</span><span class="tag">Game Loop &amp; HUD</span><span class="tag">State Machine</span></div>
             <div class="card-links">
-              <a href="https://heidiseckman.github.io/raid-trainer/" target="_blank" rel="noopener">Play Live Build →</a> &nbsp;•&nbsp;
-              <a href="https://github.com/HeidiSeckman/raid-trainer.git" target="_blank" rel="noopener">GitHub Repo →</a>
+              <a href="https://github.io" target="_blank" rel="noopener">Play Live Build →</a> &nbsp;•&nbsp;
+              <a href="https://github.com" target="_blank" rel="noopener">GitHub Repo →</a>
             </div>
           </div>
         </article>
-            <article class="card" data-category="ui-companion">
-      <div class="card-media">
-        <svg width="92" height="92" viewBox="0 0 92 92" fill="none">
-          <polygon points="46,10 78,24 78,52 46,82 14,52 14,24" stroke="#F8B700" stroke-width="2.5" fill="#0B0F19"/>
-          <polygon points="46,20 68,30 68,50 46,72 24,50 24,30" stroke="#00AEFF" stroke-width="2" fill="none"/>
-          <polyline points="35,46 43,54 58,38" stroke="#00FF96" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <div class="card-body">
-        <div class="status-tag">Open Source &bull; Shipped 2026</div>
-        <h3>RaidReady &mdash; Pre-Pull &amp; Readiness HUD</h3>
-        <p class="spec-line"><strong>Problem:</strong> Raid leaders and players lose pull momentum manually checking armor durability, free bag slots, and group readiness before boss encounters.</p>
-        <p class="spec-line"><strong>Solution:</strong> Event-driven Lua HUD listening to <code>UPDATE_INVENTORY_DURABILITY</code> and <code>BAG_UPDATE_DELAYED</code> with <code>SavedVariables</code> anchor persistence and one-click Ready Check controls.</p>
-        <p class="spec-line"><strong>Verified Metric:</strong> Zero <code>OnUpdate</code> polling overhead &bull; Pure WoW Frame API architecture</p>
-        <div class="tags"><span class="tag">Lua</span><span class="tag">WoW Addon API</span><span class="tag">SavedVariables</span><span class="tag">Event-Driven UI</span></div>
-        <div class="card-links">
-          <a href="https://www.curseforge.com/wow/addons/raidready-hud/preview" target="_blank" rel="noopener">CurseForge &rarr;</a> &nbsp;•&nbsp;          
-          <a href="https://github.com/HeidiSeckman/RaidReady.git" target="_blank" rel="noopener">GitHub Repo &rarr;</a>
-        </div>
-      </div>
-    </article>
         <article class="card" data-category="ui-companion">
           <div class="card-media"><img src="logo-raidready.png" alt="RaidReady Emblem" /></div>
+          <div class="card-body">
+            <div class="status-tag">Open Source &bull; Shipped 2026</div>
+            <h3>RaidReady &mdash; Pre-Pull &amp; Readiness HUD</h3>
+            <p class="spec-line"><strong>Problem:</strong> Raid leaders and players lose pull momentum manually checking armor durability, free bag slots, and group readiness before boss encounters.</p>
+            <p class="spec-line"><strong>Solution:</strong> Event-driven Lua HUD listening to <code>UPDATE_INVENTORY_DURABILITY</code> and <code>BAG_UPDATE_DELAYED</code> with <code>SavedVariables</code> anchor persistence and one-click Ready Check controls.</p>
+            <p class="spec-line"><strong>Verified Metric:</strong> Zero <code>OnUpdate</code> polling overhead &bull; Pure WoW Frame API architecture</p>
+            <div class="tags"><span class="tag">Lua</span><span class="tag">WoW Addon API</span><span class="tag">SavedVariables</span><span class="tag">Event-Driven UI</span></div>
+            <div class="card-links">
+              <a href="https://curseforge.com" target="_blank" rel="noopener">CurseForge &rarr;</a> &nbsp;•&nbsp;
+              <a href="https://github.com" target="_blank" rel="noopener">GitHub Repo &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="ui-companion">
+          <div class="card-media"><img src="logo-keystone-pulse.png" alt="KeystonePulse Emblem" /></div>
           <div class="card-body">
             <div class="status-tag">In Development • Target: Spring 2027</div>
             <h3>KeystonePulse — Mythic+ Cooldown HUD</h3>
@@ -178,62 +165,62 @@
       requestAnimationFrame(drawBg);
     }
     drawBg();
-      </script>
-    <button id="rpg-audio-btn" type="button" aria-pressed="false" style="position:fixed;bottom:18px;right:18px;z-index:999;background:#0B0F19;color:#F8B700;border:1.5px solid #F8B700;border-radius:999px;padding:8px 16px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 0 14px rgba(0,174,255,0.28);">Kaldorei Ambience: Off</button>
-<script>
-(function() {
-  var ctx = null, enabled = false, loopTimer = null, step = 0;
-  var btn = document.getElementById("rpg-audio-btn");
-  var pads = [
-    [146.83, 220.00, 329.63, 440.00],
-    [130.81, 196.00, 293.66, 392.00],
-    [110.00, 164.81, 246.94, 329.63],
-    [123.47, 185.00, 293.66, 369.99]
-  ];
-  var harps = [
-    [587.33, 659.25, 880.00, 659.25],
-    [523.25, 587.33, 783.99, 587.33],
-    [493.88, 659.25, 739.99, 659.25],
-    [587.33, 739.99, 880.00, 987.77]
-  ];
-  function voice(freq, delay, dur, type, vol) {
-    if (!ctx || !enabled) return;
-    var t = ctx.currentTime + delay;
-    var osc = ctx.createOscillator(), gain = ctx.createGain();
-    osc.type = type; osc.frequency.setValueAtTime(freq, t);
-    gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(vol, t + 0.12);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    osc.connect(gain); gain.connect(ctx.destination);
-    osc.start(t); osc.stop(t + dur + 0.05);
-  }
-  function playForestTheme() {
-    if (!enabled) return;
-    var idx = step % pads.length;
-    pads[idx].forEach(function(f) { voice(f, 0, 3.8, "sine", 0.016); });
-    harps[idx].forEach(function(f, i) { voice(f, 0.35 + (i * 0.65), 1.9, "triangle", 0.022); });
-    step++;
-    loopTimer = setTimeout(playForestTheme, 3400);
-  }
-  btn.addEventListener("click", function() {
-    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-    if (ctx.state === "suspended") ctx.resume();
-    enabled = !enabled;
-    btn.textContent = enabled ? "Kaldorei Ambience: On" : "Kaldorei Ambience: Off";
-    btn.setAttribute("aria-pressed", String(enabled));
-    btn.style.borderColor = enabled ? "#00AEFF" : "#F8B700";
-    if (enabled) { voice(880, 0, 0.6, "sine", 0.035); playForestTheme(); }
-    else if (loopTimer) { clearTimeout(loopTimer); }
-  });
-  document.querySelectorAll(".card").forEach(function(el) {
-    el.addEventListener("mouseenter", function() { voice(783.99, 0, 0.14, "sine", 0.018); });
-  });
-  document.querySelectorAll("a, button").forEach(function(el) {
-    if (el.id !== "rpg-audio-btn") {
-      el.addEventListener("click", function() { voice(987.77, 0, 0.28, "triangle", 0.032); });
-    }
-  });
-})();
-</script>
+  </script>
+  <button id="rpg-audio-btn" type="button" aria-pressed="false" style="position:fixed;bottom:18px;right:18px;z-index:999;background:#0B0F19;color:#F8B700;border:1.5px solid #F8B700;border-radius:999px;padding:8px 16px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 0 14px rgba(0,174,255,0.28);">Kaldorei Ambience: Off</button>
+  <script>
+    (function() {
+      var ctx = null, enabled = false, loopTimer = null, step = 0;
+      var btn = document.getElementById("rpg-audio-btn");
+      var pads = [
+        [146.83, 220.00, 329.63, 440.00],
+        [130.81, 196.00, 293.66, 392.00],
+        [110.00, 164.81, 246.94, 329.63],
+        [123.47, 185.00, 293.66, 369.99]
+      ];
+      var harps = [
+        [587.33, 659.25, 880.00, 659.25],
+        [523.25, 587.33, 783.99, 587.33],
+        [493.88, 659.25, 739.99, 659.25],
+        [587.33, 739.99, 880.00, 987.77]
+      ];
+      function voice(freq, delay, dur, type, vol) {
+        if (!ctx || !enabled) return;
+        var t = ctx.currentTime + delay;
+        var osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(vol, t + 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(t); osc.stop(t + dur + 0.05);
+      }
+      function playForestTheme() {
+        if (!enabled) return;
+        var idx = step % pads.length;
+        pads[idx].forEach(function(f) { voice(f, 0, 3.8, "sine", 0.016); });
+        harps[idx].forEach(function(f, i) { voice(f, 0.35 + (i * 0.65), 1.9, "triangle", 0.022); });
+        step++;
+        loopTimer = setTimeout(playForestTheme, 3400);
+      }
+      btn.addEventListener("click", function() {
+        if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === "suspended") ctx.resume();
+        enabled = !enabled;
+        btn.textContent = enabled ? "Kaldorei Ambience: On" : "Kaldorei Ambience: Off";
+        btn.setAttribute("aria-pressed", String(enabled));
+        btn.style.borderColor = enabled ? "#00AEFF" : "#F8B700";
+        if (enabled) { voice(880, 0, 0.6, "sine", 0.035); playForestTheme(); }
+        else if (loopTimer) { clearTimeout(loopTimer); }
+      });
+      document.querySelectorAll(".card").forEach(function(el) {
+        el.addEventListener("mouseenter", function() { voice(783.99, 0, 0.14, "sine", 0.018); });
+      });
+      document.querySelectorAll("a, button").forEach(function(el) {
+        if (el.id !== "rpg-audio-btn") {
+          el.addEventListener("click", function() { voice(987.77, 0, 0.28, "triangle", 0.032); });
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
