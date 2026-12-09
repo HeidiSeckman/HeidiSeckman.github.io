@@ -182,56 +182,54 @@
     <button id="rpg-audio-btn" type="button" aria-pressed="false" style="position:fixed;bottom:18px;right:18px;z-index:999;background:#0B0F19;color:#F8B700;border:1.5px solid #F8B700;border-radius:999px;padding:8px 16px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 0 14px rgba(0,174,255,0.28);">Kaldorei Ambience: Off</button>
 <script>
 (function() {
-  var ctx = null, enabled = false, loopTimer = null, step = 0;
+  var ctx = null, bus = null, enabled = false, loopTimer = null, bar = 0;
   var btn = document.getElementById("rpg-audio-btn");
-  var pads = [
-    [146.83, 220.00, 329.63, 440.00],
-    [130.81, 196.00, 293.66, 392.00],
-    [110.00, 164.81, 246.94, 329.63],
-    [123.47, 185.00, 293.66, 369.99]
+  var drones = [[73.42, 146.83, 220.00], [65.41, 130.81, 196.00], [55.00, 110.00, 164.81], [61.74, 123.47, 185.00]];
+  var melodies = [
+    [[440.00, 0.2, 2.2], [523.25, 2.4, 1.4], [493.88, 3.8, 2.2]],
+    [[392.00, 0.2, 2.0], [440.00, 2.2, 1.6], [329.63, 3.8, 2.2]],
+    [[293.66, 0.2, 2.4], [329.63, 2.6, 1.4], [392.00, 4.0, 2.0]],
+    [[369.99, 0.2, 2.2], [440.00, 2.4, 1.6], [293.66, 4.0, 2.2]]
   ];
-  var harps = [
-    [587.33, 659.25, 880.00, 659.25],
-    [523.25, 587.33, 783.99, 587.33],
-    [493.88, 659.25, 739.99, 659.25],
-    [587.33, 739.99, 880.00, 987.77]
-  ];
-  function voice(freq, delay, dur, type, vol) {
-    if (!ctx || !enabled) return;
-    var t = ctx.currentTime + delay;
-    var osc = ctx.createOscillator(), gain = ctx.createGain();
-    osc.type = type; osc.frequency.setValueAtTime(freq, t);
-    gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(vol, t + 0.12);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    osc.connect(gain); gain.connect(ctx.destination);
-    osc.start(t); osc.stop(t + dur + 0.05);
+  function initBus() {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    var filter = ctx.createBiquadFilter(), delay = ctx.createDelay(), fb = ctx.createGain();
+    filter.type = "lowpass"; filter.frequency.value = 950;
+    delay.delayTime.value = 0.48; fb.gain.value = 0.42;
+    filter.connect(ctx.destination); filter.connect(delay);
+    delay.connect(fb); fb.connect(delay); delay.connect(filter);
+    bus = filter;
   }
-  function playForestTheme() {
+  function note(freq, delay, dur, type, vol, atk) {
+    if (!ctx || !enabled) return;
+    var t = ctx.currentTime + delay, osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + atk);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g); g.connect(bus); osc.start(t); osc.stop(t + dur + 0.1);
+  }
+  function playDarnassusVibe() {
     if (!enabled) return;
-    var idx = step % pads.length;
-    pads[idx].forEach(function(f) { voice(f, 0, 3.8, "sine", 0.016); });
-    harps[idx].forEach(function(f, i) { voice(f, 0.35 + (i * 0.65), 1.9, "triangle", 0.022); });
-    step++;
-    loopTimer = setTimeout(playForestTheme, 3400);
+    var i = bar % drones.length;
+    drones[i].forEach(function(f) { note(f, 0, 6.2, "sine", 0.032, 1.2); });
+    melodies[i].forEach(function(m) { note(m[0], m[1], m[2], "triangle", 0.026, 0.35); });
+    bar++; loopTimer = setTimeout(playDarnassusVibe, 5800);
   }
   btn.addEventListener("click", function() {
-    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (!ctx) initBus();
     if (ctx.state === "suspended") ctx.resume();
     enabled = !enabled;
     btn.textContent = enabled ? "Kaldorei Ambience: On" : "Kaldorei Ambience: Off";
     btn.setAttribute("aria-pressed", String(enabled));
     btn.style.borderColor = enabled ? "#00AEFF" : "#F8B700";
-    if (enabled) { voice(880, 0, 0.6, "sine", 0.035); playForestTheme(); }
-    else if (loopTimer) { clearTimeout(loopTimer); }
+    if (enabled) playDarnassusVibe(); else if (loopTimer) clearTimeout(loopTimer);
   });
   document.querySelectorAll(".card").forEach(function(el) {
-    el.addEventListener("mouseenter", function() { voice(783.99, 0, 0.14, "sine", 0.018); });
+    el.addEventListener("mouseenter", function() { note(659.25, 0, 0.25, "sine", 0.018, 0.02); });
   });
   document.querySelectorAll("a, button").forEach(function(el) {
-    if (el.id !== "rpg-audio-btn") {
-      el.addEventListener("click", function() { voice(987.77, 0, 0.28, "triangle", 0.032); });
-    }
+    if (el.id !== "rpg-audio-btn") el.addEventListener("click", function() { note(880, 0, 0.35, "sine", 0.028, 0.02); });
   });
 })();
 </script>
