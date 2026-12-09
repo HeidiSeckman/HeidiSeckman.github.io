@@ -178,6 +178,62 @@
       requestAnimationFrame(drawBg);
     }
     drawBg();
-  </script>
+      </script>
+    <button id="rpg-audio-btn" type="button" aria-pressed="false" style="position:fixed;bottom:18px;right:18px;z-index:999;background:#0B0F19;color:#F8B700;border:1.5px solid #F8B700;border-radius:999px;padding:8px 16px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 0 14px rgba(0,174,255,0.28);">Kaldorei Ambience: Off</button>
+<script>
+(function() {
+  var ctx = null, enabled = false, loopTimer = null, step = 0;
+  var btn = document.getElementById("rpg-audio-btn");
+  var pads = [
+    [146.83, 220.00, 329.63, 440.00],
+    [130.81, 196.00, 293.66, 392.00],
+    [110.00, 164.81, 246.94, 329.63],
+    [123.47, 185.00, 293.66, 369.99]
+  ];
+  var harps = [
+    [587.33, 659.25, 880.00, 659.25],
+    [523.25, 587.33, 783.99, 587.33],
+    [493.88, 659.25, 739.99, 659.25],
+    [587.33, 739.99, 880.00, 987.77]
+  ];
+  function voice(freq, delay, dur, type, vol) {
+    if (!ctx || !enabled) return;
+    var t = ctx.currentTime + delay;
+    var osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(vol, t + 0.12);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(t); osc.stop(t + dur + 0.05);
+  }
+  function playForestTheme() {
+    if (!enabled) return;
+    var idx = step % pads.length;
+    pads[idx].forEach(function(f) { voice(f, 0, 3.8, "sine", 0.016); });
+    harps[idx].forEach(function(f, i) { voice(f, 0.35 + (i * 0.65), 1.9, "triangle", 0.022); });
+    step++;
+    loopTimer = setTimeout(playForestTheme, 3400);
+  }
+  btn.addEventListener("click", function() {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === "suspended") ctx.resume();
+    enabled = !enabled;
+    btn.textContent = enabled ? "Kaldorei Ambience: On" : "Kaldorei Ambience: Off";
+    btn.setAttribute("aria-pressed", String(enabled));
+    btn.style.borderColor = enabled ? "#00AEFF" : "#F8B700";
+    if (enabled) { voice(880, 0, 0.6, "sine", 0.035); playForestTheme(); }
+    else if (loopTimer) { clearTimeout(loopTimer); }
+  });
+  document.querySelectorAll(".card").forEach(function(el) {
+    el.addEventListener("mouseenter", function() { voice(783.99, 0, 0.14, "sine", 0.018); });
+  });
+  document.querySelectorAll("a, button").forEach(function(el) {
+    if (el.id !== "rpg-audio-btn") {
+      el.addEventListener("click", function() { voice(987.77, 0, 0.28, "triangle", 0.032); });
+    }
+  });
+})();
+</script>
 </body>
 </html>
