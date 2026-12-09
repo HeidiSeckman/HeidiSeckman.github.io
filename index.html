@@ -63,6 +63,24 @@
             </div>
           </div>
         </article>
+            <article class="card" data-category="ui-companion">
+      <div class="card-media">
+        <svg width="92" height="92" viewBox="0 0 92 92" fill="none">
+          <polygon points="46,10 78,24 78,52 46,82 14,52 14,24" stroke="#F8B700" stroke-width="2.5" fill="#0B0F19"/>
+          <polygon points="46,20 68,30 68,50 46,72 24,50 24,30" stroke="#00AEFF" stroke-width="2" fill="none"/>
+          <polyline points="35,46 43,54 58,38" stroke="#00FF96" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="status-tag">Open Source &bull; Shipped 2026</div>
+        <h3>RaidReady &mdash; Pre-Pull &amp; Readiness HUD</h3>
+        <p class="spec-line"><strong>Problem:</strong> Raid leaders and players lose pull momentum manually checking armor durability, free bag slots, and group readiness before boss encounters.</p>
+        <p class="spec-line"><strong>Solution:</strong> Event-driven Lua HUD listening to <code>UPDATE_INVENTORY_DURABILITY</code> and <code>BAG_UPDATE_DELAYED</code> with <code>SavedVariables</code> anchor persistence and one-click Ready Check controls.</p>
+        <p class="spec-line"><strong>Verified Metric:</strong> Zero <code>OnUpdate</code> polling overhead &bull; Pure WoW Frame API architecture</p>
+        <div class="tags"><span class="tag">Lua</span><span class="tag">WoW Addon API</span><span class="tag">SavedVariables</span><span class="tag">Event-Driven UI</span></div>
+        <div class="card-links"><a href="https://github.com" target="_blank" rel="noopener">GitHub Repo &rarr;</a></div>
+      </div>
+    </article>
         <article class="card" data-category="ui-companion">
           <div class="card-media"><img src="logo-raidready.png" alt="RaidReady Emblem" /></div>
           <div class="card-body">
