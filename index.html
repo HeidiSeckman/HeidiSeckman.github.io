@@ -109,6 +109,49 @@
         </article>
       </div>
     </section>
+        <section id="addon-sprint">
+      <div class="section-header">
+        <h2>Upcoming WoW Add-on Sprint // CurseForge Suite</h2>
+      </div>
+      <div class="projects-grid">
+        <article class="card" data-category="ui-companion">
+          <div class="card-media"><img src="logo-goldpace.png" alt="GoldPace Emblem" /></div>
+          <div class="card-body">
+            <div class="status-tag">Sprint Build #2 • CurseForge Suite</div>
+            <h3>GoldPace &mdash; Wipe Cost &amp; Gold/Hr HUD</h3>
+            <p class="spec-line"><strong>Problem:</strong> Heavy Auction House databases bloat memory, leaving raiders and farmers without a tiny live ticker for session gold-per-hour and repair burn.</p>
+            <p class="spec-line"><strong>Solution:</strong> Zero-polling Lua HUD listening to <code>PLAYER_MONEY</code> and <code>MERCHANT_SHOW</code> to calculate live hourly pacing and full-repair purse coverage.</p>
+            <p class="spec-line"><strong>Target Metric:</strong> Event-only state deltas &bull; Toggleable via <code>/gp</code></p>
+            <div class="tags"><span class="tag">Lua</span><span class="tag">WoW Addon API</span><span class="tag">Economy Telemetry</span><span class="tag">SavedVariables</span></div>
+            <div class="card-links"><a href="https://github.com" target="_blank" rel="noopener">GitHub Repo &rarr;</a></div>
+          </div>
+        </article>
+        <article class="card" data-category="ui-companion">
+          <div class="card-media"><img src="logo-delve-tracker.png" alt="DelveWatch Emblem" /></div>
+          <div class="card-body">
+            <div class="status-tag">Sprint Build #3 • CurseForge Suite</div>
+            <h3>DelveWatch &mdash; Solo &amp; Companion HUD</h3>
+            <p class="spec-line"><strong>Problem:</strong> Solo players running Delves and Follower Dungeons have to open nested menus to verify companion roles, curio loadouts, and remaining revives.</p>
+            <p class="spec-line"><strong>Solution:</strong> Context-aware mini-HUD listening to <code>PLAYER_ENTERING_WORLD</code> that activates inside solo instances and hides cleanly in the open world.</p>
+            <p class="spec-line"><strong>Target Metric:</strong> Automatic instance-only lifecycle &bull; Minimalist screen footprint</p>
+            <div class="tags"><span class="tag">Lua</span><span class="tag">Context-Aware UI</span><span class="tag">Instance Events</span><span class="tag">WoW Frame API</span></div>
+            <div class="card-links"><a href="https://github.com" target="_blank" rel="noopener">GitHub Repo &rarr;</a></div>
+          </div>
+        </article>
+        <article class="card" data-category="ui-companion">
+          <div class="card-media"><img src="logo-aggro-debugger.png" alt="PullCheck Emblem" /></div>
+          <div class="card-body">
+            <div class="status-tag">Sprint Build #4 • CurseForge Suite</div>
+            <h3>PullCheck &mdash; &ldquo;Why Did I Pull?&rdquo; Alert</h3>
+            <p class="spec-line"><strong>Problem:</strong> Dungeon groups waste time debating accidental body-pulls and stray spell aggro buried deep inside multi-tab damage meter logs.</p>
+            <p class="spec-line"><strong>Solution:</strong> Real-time <code>COMBAT_LOG_EVENT_UNFILTERED</code> listener that captures the first combat trigger and pops a crisp 5-second toast naming player, spell, and enemy.</p>
+            <p class="spec-line"><strong>Target Metric:</strong> Sub-frame combat-log capture &bull; Auto-fading alert banner</p>
+            <div class="tags"><span class="tag">Lua</span><span class="tag">Combat Log Parsing</span><span class="tag">Toast Alerts</span><span class="tag">WoW Addon API</span></div>
+            <div class="card-links"><a href="https://github.com" target="_blank" rel="noopener">GitHub Repo &rarr;</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
     <section id="specs">
       <div class="section-header"><h2>Inspect Character // Technical Specs</h2></div>
       <div class="stats-grid">
