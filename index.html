@@ -186,25 +186,11 @@
           <div class="card-links" id="links-run-mod"></div>
         </div>
       </article>
-    <script>
-      (function () {
-        const box = document.getElementById('links-run-mod');
-        if (!box) return;
-        const links = [
-          { label: 'GitHub Repo &rarr;', parts: ['https:', '', 'https://github.com/HeidiSeckman/RUN-Minecraft-Mod', 'HeidiSeckman', 'RUN-Minecraft-Mod'] },
-          { label: 'CurseForge (Java) &rarr;', parts: ['https:', '', 'https://www.curseforge.com/minecraft/mc-mods/run-psychological-horror-mod/preview', 'minecraft', 'mc-mods', 'run-psychological-horror-mod'] },
-          { label: 'CurseForge (Bedrock) &rarr;', parts: ['https:', '', 'https://curseforge.com', 'minecraft-bedrock', 'addons', 'run-psychological-horror-mod'] }
-        ];
-        links.forEach(function (item) {
-          const link = document.createElement('a');
-          link.target = '_blank';
-          link.rel = 'noopener';
-          link.innerHTML = item.label;
-          link.href = item.parts.join('/');
-          box.appendChild(link);
-        });
-      })();
-    </script>
+          <div class="card-links">
+            <a href="https://www.curseforge.com/minecraft/mc-mods/run-psychological-horror-mod/preview" target="_blank" rel="noopener">CurseForge (Java) &rarr;</a> &nbsp;&nbsp;
+            <a href="https://curseforge.com" target="_blank" rel="noopener">CurseForge (Bedrock) &rarr;</a> &nbsp;&nbsp;
+            <a href="https://github.com/HeidiSeckman/RUN-Minecraft-Mod.git" target="_blank" rel="noopener">GitHub Repo &rarr;</a>
+          </div>
       </script>
         </article>
         <article class="card" data-category="cpp-systems">
