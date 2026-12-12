@@ -158,7 +158,7 @@
     </section>
         <section id="multi-engine">
       <div class="section-header">
-        <h2>Multi-Engine Mods &amp; Experiences // Minecraft &amp; Roblox</h2>
+        <h2>Multi-Engine Mods &amp; Experiences</h2>
       </div>
       <div class="projects-grid">
               <article class="card" data-category="ui-companion" id="card-run-mod">
@@ -212,22 +212,22 @@
           </div>
         </article>
         <article class="card" data-category="game-mods">
-          <div class="card-media" style="flex-direction: column; gap: 8px;">
-            <img id="cw-active-img" src="logo-wonderland.png" alt="Christmas Wonderland Mod Series Emblem" />
-            <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; padding: 0 8px 8px;">
-              <button type="button" onclick="selectCWEdition('overview')" title="Series Overview" style="padding: 0; border: 2px solid #38bdf8; border-radius: 6px; background: none; cursor: pointer; overflow: hidden;">
+          <div class="card-media" style="position: relative; overflow: hidden;">
+            <img id="cw-active-img" src="logo-wonderland.png" alt="Christmas Wonderland Mod Series Emblem" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+            <div style="position: absolute; bottom: 8px; left: 8px; right: 8px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; background: rgba(10, 15, 28, 0.78); backdrop-filter: blur(4px); padding: 5px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.15);">
+              <button type="button" onclick="selectCWEdition('overview')" title="Series Overview" style="padding: 0; border: 2px solid #38bdf8; border-radius: 5px; background: none; cursor: pointer; overflow: hidden;">
                 <img src="logo-wonderland.png" alt="All 4 Games" style="width: 100%; aspect-ratio: 1/1; display: block; object-fit: cover;" />
               </button>
-              <button type="button" onclick="selectCWEdition('mc')" title="Minecraft Edition" style="padding: 0; border: 2px solid transparent; border-radius: 6px; background: none; cursor: pointer; overflow: hidden;">
+              <button type="button" onclick="selectCWEdition('mc')" title="Minecraft Edition" style="padding: 0; border: 2px solid transparent; border-radius: 5px; background: none; cursor: pointer; overflow: hidden;">
                 <img src="logo-wonderland-mc.png" alt="Minecraft" style="width: 100%; aspect-ratio: 1/1; display: block; object-fit: cover;" />
               </button>
-              <button type="button" onclick="selectCWEdition('sdv')" title="Stardew Valley Edition" style="padding: 0; border: 2px solid transparent; border-radius: 6px; background: none; cursor: pointer; overflow: hidden;">
+              <button type="button" onclick="selectCWEdition('sdv')" title="Stardew Valley Edition" style="padding: 0; border: 2px solid transparent; border-radius: 5px; background: none; cursor: pointer; overflow: hidden;">
                 <img src="logo-wonderland-sdv.png" alt="Stardew Valley" style="width: 100%; aspect-ratio: 1/1; display: block; object-fit: cover;" />
               </button>
-              <button type="button" onclick="selectCWEdition('terraria')" title="Terraria Edition" style="padding: 0; border: 2px solid transparent; border-radius: 6px; background: none; cursor: pointer; overflow: hidden;">
+              <button type="button" onclick="selectCWEdition('terraria')" title="Terraria Edition" style="padding: 0; border: 2px solid transparent; border-radius: 5px; background: none; cursor: pointer; overflow: hidden;">
                 <img src="logo-wonderland-terraria.png" alt="Terraria" style="width: 100%; aspect-ratio: 1/1; display: block; object-fit: cover;" />
               </button>
-              <button type="button" onclick="selectCWEdition('lc')" title="Lethal Company Edition" style="padding: 0; border: 2px solid transparent; border-radius: 6px; background: none; cursor: pointer; overflow: hidden;">
+              <button type="button" onclick="selectCWEdition('lc')" title="Lethal Company Edition" style="padding: 0; border: 2px solid transparent; border-radius: 5px; background: none; cursor: pointer; overflow: hidden;">
                 <img src="logo-wonderland-lc.png" alt="Lethal Company" style="width: 100%; aspect-ratio: 1/1; display: block; object-fit: cover;" />
               </button>
             </div>
@@ -250,6 +250,65 @@
             </div>
           </div>
         </article>
+        <script>
+          const cwData = {
+            overview: {
+              img: 'logo-wonderland.png',
+              status: 'Shipped &bull; Multi-Game Holiday Series',
+              title: 'Christmas Wonderland &mdash; Cross-Engine Mod Series',
+              tags: ['Java (Fabric / Mixins)', 'C# (SMAPI)', 'C# (tModLoader)', 'C# (BepInEx)'],
+              linkText: 'CurseForge (Minecraft) &rarr;',
+              linkUrl: 'https://curseforge.com'
+            },
+            mc: {
+              img: 'logo-wonderland-mc.png',
+              status: 'Shipped &bull; Java (Fabric API)',
+              title: 'Christmas Wonderland &mdash; Minecraft Edition',
+              tags: ['Java 21', 'Fabric API', 'Mixins', 'FeatureRenderer', 'NBT Worldgen'],
+              linkText: 'View on CurseForge &rarr;',
+              linkUrl: 'https://curseforge.com'
+            },
+            sdv: {
+              img: 'logo-wonderland-sdv.png',
+              status: 'In Development &bull; C# (SMAPI)',
+              title: 'Christmas Wonderland &mdash; Stardew Valley Edition',
+              tags: ['C#', 'SMAPI', 'Content Patcher', 'SpriteBatch Rendering'],
+              linkText: 'View on Nexus Mods &rarr;',
+              linkUrl: 'https://nexusmods.com'
+            },
+            terraria: {
+              img: 'logo-wonderland-terraria.png',
+              status: 'In Development &bull; C# (tModLoader)',
+              title: 'Christmas Wonderland &mdash; Terraria Edition',
+              tags: ['C#', 'tModLoader', 'ModSystem', 'Custom ModNPC AI'],
+              linkText: 'View on Steam Workshop &rarr;',
+              linkUrl: 'https://steamcommunity.com'
+            },
+            lc: {
+              img: 'logo-wonderland-lc.png',
+              status: 'In Development &bull; C# (BepInEx)',
+              title: 'Christmas Wonderland &mdash; Lethal Company Edition',
+              tags: ['C#', 'BepInEx', 'Harmony Patches', 'Unity Netcode'],
+              linkText: 'View on Thunderstore &rarr;',
+              linkUrl: 'https://thunderstore.io'
+            }
+          };
+
+          function selectCWEdition(key) {
+            const d = cwData[key];
+            document.getElementById('cw-active-img').src = d.img;
+            document.getElementById('cw-status').innerHTML = d.status;
+            document.getElementById('cw-title').innerHTML = d.title;
+            document.getElementById('cw-primary-link').innerHTML = d.linkText;
+            document.getElementById('cw-primary-link').href = d.linkUrl;
+            document.getElementById('cw-tags').innerHTML = d.tags.map(t => `<span class="tag">${t}</span>`).join('');
+
+            const keys = ['overview', 'mc', 'sdv', 'terraria', 'lc'];
+            document.querySelectorAll('#cw-active-img + div button').forEach((btn, i) => {
+              btn.style.borderColor = keys[i] === key ? '#38bdf8' : 'transparent';
+            });
+          }
+        </script>
         <script>
           const cwData = {
             overview: {
