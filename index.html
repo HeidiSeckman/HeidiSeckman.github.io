@@ -202,25 +202,104 @@
             <div class="card-links"><a href="https://github.com" target="_blank" rel="noopener">GitHub Repo &rarr;</a></div>
           </div>
         </article>
-        <article class="card" data-category="cpp-systems">
-          <div class="card-media"><img src="logo-neon-protocol.png" alt="Neon Protocol 3033 Emblem" /></div>
+        <article class="card" data-category="game-mods">
+          <div class="card-media" style="flex-direction: column; gap: 8px;">
+            <img id="cw-active-img" src="logo-wonderland.png" alt="Christmas Wonderland Mod Series Emblem" />
+            <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; padding: 0 8px 8px;">
+              <button type="button" onclick="selectCWEdition('overview')" title="Series Overview" style="padding: 0; border: 2px solid #38bdf8; border-radius: 6px; background: none; cursor: pointer; overflow: hidden;">
+                <img src="logo-wonderland.png" alt="All 4 Games" style="width: 100%; aspect-ratio: 1/1; display: block; object-fit: cover;" />
+              </button>
+              <button type="button" onclick="selectCWEdition('mc')" title="Minecraft Edition" style="padding: 0; border: 2px solid transparent; border-radius: 6px; background: none; cursor: pointer; overflow: hidden;">
+                <img src="logo-wonderland-mc.png" alt="Minecraft" style="width: 100%; aspect-ratio: 1/1; display: block; object-fit: cover;" />
+              </button>
+              <button type="button" onclick="selectCWEdition('sdv')" title="Stardew Valley Edition" style="padding: 0; border: 2px solid transparent; border-radius: 6px; background: none; cursor: pointer; overflow: hidden;">
+                <img src="logo-wonderland-sdv.png" alt="Stardew Valley" style="width: 100%; aspect-ratio: 1/1; display: block; object-fit: cover;" />
+              </button>
+              <button type="button" onclick="selectCWEdition('terraria')" title="Terraria Edition" style="padding: 0; border: 2px solid transparent; border-radius: 6px; background: none; cursor: pointer; overflow: hidden;">
+                <img src="logo-wonderland-terraria.png" alt="Terraria" style="width: 100%; aspect-ratio: 1/1; display: block; object-fit: cover;" />
+              </button>
+              <button type="button" onclick="selectCWEdition('lc')" title="Lethal Company Edition" style="padding: 0; border: 2px solid transparent; border-radius: 6px; background: none; cursor: pointer; overflow: hidden;">
+                <img src="logo-wonderland-lc.png" alt="Lethal Company" style="width: 100%; aspect-ratio: 1/1; display: block; object-fit: cover;" />
+              </button>
+            </div>
+          </div>
           <div class="card-body">
-            <div class="status-tag">In Development &bull; Unreal Engine 5.9</div>
-            <h3>Neon Protocol &mdash; 3D Cyberpunk Action</h3>
-            <p class="spec-line"><strong>Problem:</strong> Cyberpunk action games need responsive time-dilation, fluid rooftop parkour, and tactile physics combat without frame drops.</p>
-            <p class="spec-line"><strong>Solution:</strong> Built in Unreal Engine 5.9 with Sandevistan time-slow ghost trails, physics cyber-grapple traversal, Chaos destruction, and stealth AI.</p>
-            <p class="spec-line"><strong>Target Metric:</strong> Sub-frame time-dilation state machine &bull; 60 FPS Apple Silicon build</p>
-            <div class="tags">
-              <span class="tag">Unreal Engine 5.9</span>
-              <span class="tag">C++ / Blueprints</span>
-              <span class="tag">Niagara VFX</span>
-              <span class="tag">Chaos Physics</span>
+            <div class="status-tag" id="cw-status">Shipped &bull; Multi-Game Holiday Series</div>
+            <h3 id="cw-title">Christmas Wonderland &mdash; Cross-Engine Mod Series</h3>
+            <p class="spec-line"><strong>Problem:</strong> Porting a cohesive seasonal world overhaul (continuous snow, mob holiday sweaters, North Pole worldgen, and Santa sleigh gift drops) across incompatible game engines.</p>
+            <p class="spec-line"><strong>Solution:</strong> Engineered unified gameplay logic in Java (Fabric/Mixins) and C# (SMAPI, tModLoader, BepInEx) with custom render layers and autonomous sleigh AI.</p>
+            <p class="spec-line"><strong>Target Metric:</strong> 4 distinct engine architectures supported with zero-lag client/server state syncing.</p>
+            <div class="tags" id="cw-tags">
+              <span class="tag">Java (Fabric / Mixins)</span>
+              <span class="tag">C# (SMAPI)</span>
+              <span class="tag">C# (tModLoader)</span>
+              <span class="tag">C# (BepInEx)</span>
             </div>
             <div class="card-links">
-              <a href="https://github.com" target="_blank" rel="noopener">GitHub Repo &rarr;</a>
+              <a id="cw-primary-link" href="https://curseforge.com" target="_blank" rel="noopener">CurseForge (Minecraft) &rarr;</a>
+              <a id="cw-github-link" href="https://github.com" target="_blank" rel="noopener">GitHub Repo &rarr;</a>
             </div>
           </div>
         </article>
+        <script>
+          const cwData = {
+            overview: {
+              img: 'logo-wonderland.png',
+              status: 'Shipped &bull; Multi-Game Holiday Series',
+              title: 'Christmas Wonderland &mdash; Cross-Engine Mod Series',
+              tags: ['Java (Fabric / Mixins)', 'C# (SMAPI)', 'C# (tModLoader)', 'C# (BepInEx)'],
+              linkText: 'CurseForge (Minecraft) &rarr;',
+              linkUrl: 'https://curseforge.com'
+            },
+            mc: {
+              img: 'logo-wonderland-mc.png',
+              status: 'Shipped &bull; Java (Fabric API)',
+              title: 'Christmas Wonderland &mdash; Minecraft Edition',
+              tags: ['Java 21', 'Fabric API', 'Mixins', 'FeatureRenderer', 'NBT Worldgen'],
+              linkText: 'View on CurseForge &rarr;',
+              linkUrl: 'https://curseforge.com'
+            },
+            sdv: {
+              img: 'logo-wonderland-sdv.png',
+              status: 'In Development &bull; C# (SMAPI)',
+              title: 'Christmas Wonderland &mdash; Stardew Valley Edition',
+              tags: ['C#', 'SMAPI', 'Content Patcher', 'SpriteBatch Rendering'],
+              linkText: 'View on Nexus Mods &rarr;',
+              linkUrl: 'https://nexusmods.com'
+            },
+            terraria: {
+              img: 'logo-wonderland-terraria.png',
+              status: 'In Development &bull; C# (tModLoader)',
+              title: 'Christmas Wonderland &mdash; Terraria Edition',
+              tags: ['C#', 'tModLoader', 'ModSystem', 'Custom ModNPC AI'],
+              linkText: 'View on Steam Workshop &rarr;',
+              linkUrl: 'https://steamcommunity.com'
+            },
+            lc: {
+              img: 'logo-wonderland-lc.png',
+              status: 'In Development &bull; C# (BepInEx)',
+              title: 'Christmas Wonderland &mdash; Lethal Company Edition',
+              tags: ['C#', 'BepInEx', 'Harmony Patches', 'Unity Netcode'],
+              linkText: 'View on Thunderstore &rarr;',
+              linkUrl: 'https://thunderstore.io'
+            }
+          };
+
+          function selectCWEdition(key) {
+            const d = cwData[key];
+            document.getElementById('cw-active-img').src = d.img;
+            document.getElementById('cw-status').innerHTML = d.status;
+            document.getElementById('cw-title').innerHTML = d.title;
+            document.getElementById('cw-primary-link').innerHTML = d.linkText;
+            document.getElementById('cw-primary-link').href = d.linkUrl;
+            document.getElementById('cw-tags').innerHTML = d.tags.map(t => `<span class="tag">${t}</span>`).join('');
+
+            const keys = ['overview', 'mc', 'sdv', 'terraria', 'lc'];
+            document.querySelectorAll('#cw-active-img + div button').forEach((btn, i) => {
+              btn.style.borderColor = keys[i] === key ? '#38bdf8' : 'transparent';
+            });
+          }
+        </script>
       </div>
     </section>
     <section id="specs">
