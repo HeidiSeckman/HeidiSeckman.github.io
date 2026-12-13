@@ -1,7 +1,7 @@
 :root {
-  --bg: #05070E;
-  --surface: #0C1222;
-  --surface-card: #10172A;
+  --bg: #04060E;
+  --surface: #0B1021;
+  --surface-card: #0F172A;
   --border: #1E293B;
   --emerald: #10B981;
   --cyan: #00F0FF;
@@ -28,51 +28,53 @@ body {
 }
 
 /* =========================================================
-   FULL-SCREEN GAMING ARENA + FLOATING PIXEL WEAPONS BACKDROP
+   FULL-SCREEN GAMING ARENA + FLOATING PIXEL WEAPONS
    ========================================================= */
 #arcane-bg {
   position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
+  inset: 0;
   width: 100vw;
   height: 100vh;
   z-index: -1;
   pointer-events: none;
+  overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% -10%, rgba(0, 240, 255, 0.22) 0%, transparent 55%),
-    radial-gradient(ellipse at 10% 45%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),
-    radial-gradient(ellipse at 90% 65%, rgba(168, 85, 247, 0.16) 0%, transparent 45%),
-    radial-gradient(ellipse at 50% 105%, rgba(255, 107, 0, 0.16) 0%, transparent 50%),
-    #05070E;
+    radial-gradient(ellipse at 50% -5%, rgba(0, 240, 255, 0.25) 0%, transparent 55%),
+    radial-gradient(ellipse at 10% 40%, rgba(16, 185, 129, 0.18) 0%, transparent 45%),
+    radial-gradient(ellipse at 90% 60%, rgba(168, 85, 247, 0.18) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 105%, rgba(255, 107, 0, 0.18) 0%, transparent 50%),
+    #04060E;
 }
 
-/* Full-Page Cyber Grid */
+/* Tactical Neon Grid */
 #arcane-bg::before {
   content: "";
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
-  background-size: 50px 50px;
+    linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.06) 1px, transparent 1px);
+  background-size: 46px 46px;
 }
 
-/* Floating Minecraft Diamond Swords, Pickaxes, Shields & Arcane Runes */
+/* Valid Full-Page Floating Minecraft Weapons & Runes */
 #arcane-bg::after {
   content: "";
   position: absolute;
-  top: -400px; left: -400px;
-  width: calc(100vw + 800px);
-  height: calc(100vh + 800px);
-  opacity: 0.35;
+  top: -360px;
+  left: -360px;
+  width: calc(100vw + 720px);
+  height: calc(100vh + 720px);
+  opacity: 0.42;
   background-repeat: repeat;
-  background-size: 400px 400px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='400' height='400' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke-width='2'%3E%3C!-- Diamond Sword --%3E%3Cpath d='M76 28h12v12H76zM64 40h12v12H64zM52 52h12v12H52zM40 64h12v12H40zM32 56h10v10H32zM48 72h10v10H48zM28 76h12v12H28z' stroke='%2300F0FF' fill='rgba(0,240,255,0.18)'/%3E%3C!-- Enchanted Pickaxe --%3E%3Cpath d='M260 50h44v12h-16v38h-12V62h-16zM248 62h12v12h-12zM304 62h12v12h-12z' stroke='%2310B981' fill='rgba(16,185,129,0.18)'/%3E%3C!-- Legendary Gold Shield / Crest --%3E%3Cpath d='M180 175h32v24l-16 14-16-14z' stroke='%23F8B700' fill='rgba(248,183,0,0.15)'/%3E%3C!-- Potion Bottle --%3E%3Cpath d='M68 255h14v8h-14zM60 263h30v26H60z' stroke='%23A855F7' fill='rgba(168,85,247,0.18)'/%3E%3C!-- Code Brackets --%3E%3Cpath d='M285 265l-16 16 16 16M325 265l16 16-16 16M310 258l-10 46' stroke='%23FF6B00' stroke-width='2.5' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
-  animation: driftWeapons 35s linear infinite;
+  background-size: 360px 360px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke-width='2.5'%3E%3Cpath d='M76 28h14v14H76zM62 42h14v14H62zM48 56h14v14H48zM34 70h14v14H34zM24 60h12v12H24zM44 80h12v12H44zM20 84h14v14H20z' stroke='%2300F0FF' fill='rgba(0,240,255,0.22)'/%3E%3Cpath d='M235 45h52v14h-19v44h-14V59h-19zM221 59h14v14h-14zM287 59h14v14h-14z' stroke='%2310B981' fill='rgba(16,185,129,0.22)'/%3E%3Cpath d='M165 155h36v26l-18 16-18-16z' stroke='%23F8B700' fill='rgba(248,183,0,0.2)'/%3E%3Cpath d='M58 245h16v10H58zM48 255h36v30H48z' stroke='%23A855F7' fill='rgba(168,85,247,0.22)'/%3E%3Cpath d='M255 255l-18 18 18 18M305 255l18 18-18 18M286 248l-12 52' stroke='%23FF6B00' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+  animation: driftWeapons 28s linear infinite;
 }
 
 @keyframes driftWeapons {
   0% { transform: translate(0, 0); }
-  100% { transform: translate(400px, 400px); }
+  100% { transform: translate(360px, 360px); }
 }
 
 .container { max-width: 1140px; margin: 0 auto; position: relative; z-index: 1; }
@@ -81,10 +83,10 @@ body {
 header {
   display: flex; justify-content: space-between; align-items: center;
   padding: 1.15rem 1.5rem; margin-top: 1.25rem;
-  background: rgba(12, 18, 34, 0.85);
+  background: rgba(11, 16, 33, 0.88);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(0, 240, 255, 0.35);
-  box-shadow: 0 0 25px rgba(0, 240, 255, 0.12), inset 0 0 15px rgba(0, 240, 255, 0.05);
+  border: 1px solid rgba(0, 240, 255, 0.45);
+  box-shadow: 0 0 28px rgba(0, 240, 255, 0.16), inset 0 0 18px rgba(0, 240, 255, 0.06);
   border-radius: 12px;
   flex-wrap: wrap; gap: 1rem;
 }
@@ -93,13 +95,13 @@ header {
   display: flex; align-items: center; gap: 0.75rem;
   font-family: var(--font-mono); font-weight: 900; font-size: 1.15rem;
   letter-spacing: 1px; text-transform: uppercase;
-  color: #FFFFFF; text-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+  color: #FFFFFF; text-shadow: 0 0 14px rgba(0, 240, 255, 0.7);
 }
 
 .brand-logo {
   width: 40px; height: 40px; border-radius: 8px;
   border: 2px solid var(--cyan);
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.55);
   object-fit: cover;
 }
 
@@ -108,43 +110,43 @@ nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 nav a {
   color: var(--text); text-decoration: none;
   padding: 0.45rem 0.9rem; border-radius: 6px;
-  font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700;
+  font-family: var(--font-mono); font-size: 0.85rem; font-weight: 800;
   text-transform: uppercase; letter-spacing: 0.5px;
   border: 1px solid transparent; transition: all 0.2s ease;
 }
 
 nav a:hover {
   color: var(--cyan);
-  background: rgba(0, 240, 255, 0.1);
-  border-color: rgba(0, 240, 255, 0.4);
-  box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
+  background: rgba(0, 240, 255, 0.12);
+  border-color: rgba(0, 240, 255, 0.5);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.3);
 }
 
 /* Hero Banner */
-.hero { padding: 4.5rem 0 3.5rem; border-bottom: 1px solid rgba(0, 240, 255, 0.2); }
+.hero { padding: 4.5rem 0 3.5rem; border-bottom: 1px solid rgba(0, 240, 255, 0.25); }
 
 .badge {
   display: inline-block;
   font-family: var(--font-mono);
-  background: rgba(16, 185, 129, 0.15);
+  background: rgba(16, 185, 129, 0.16);
   border: 1px solid var(--emerald);
   color: var(--emerald);
   font-size: 0.82rem; font-weight: 800;
   text-transform: uppercase; letter-spacing: 1px;
   padding: 0.4rem 1rem; border-radius: 6px; margin-bottom: 1.25rem;
-  box-shadow: 0 0 18px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
 }
 
 .hero h1 {
   font-size: clamp(2.2rem, 4.5vw, 3.4rem);
   font-weight: 900; line-height: 1.1;
   margin-bottom: 1.15rem; color: #FFFFFF;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.8);
 }
 
 .hero h1 span {
   color: var(--cyan);
-  text-shadow: 0 0 24px rgba(0, 240, 255, 0.45);
+  text-shadow: 0 0 26px rgba(0, 240, 255, 0.55);
 }
 
 .hero p { max-width: 700px; color: var(--muted); font-size: 1.1rem; margin-bottom: 2rem; }
@@ -159,18 +161,18 @@ nav a:hover {
 .btn-primary {
   background: linear-gradient(135deg, var(--cyan) 0%, #0284C7 100%);
   color: #030712; border: 1px solid #7DD3FC;
-  box-shadow: 0 0 22px rgba(0, 240, 255, 0.4);
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.45);
 }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 32px rgba(0, 240, 255, 0.7); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(0, 240, 255, 0.75); }
 
 .btn-secondary {
-  background: rgba(16, 23, 42, 0.9); color: #FFFFFF;
-  border: 1px solid rgba(248, 183, 0, 0.5);
-  box-shadow: 0 0 15px rgba(248, 183, 0, 0.15);
+  background: rgba(15, 23, 42, 0.92); color: #FFFFFF;
+  border: 1px solid rgba(248, 183, 0, 0.6);
+  box-shadow: 0 0 16px rgba(248, 183, 0, 0.2);
 }
 .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
 
-section { padding: 3.75rem 0; border-bottom: 1px solid rgba(30, 41, 59, 0.8); }
+section { padding: 3.75rem 0; border-bottom: 1px solid rgba(30, 41, 59, 0.85); }
 .section-header {
   display: flex; justify-content: space-between; align-items: center;
   flex-wrap: wrap; gap: 1rem; margin-bottom: 2.25rem;
@@ -179,12 +181,12 @@ section { padding: 3.75rem 0; border-bottom: 1px solid rgba(30, 41, 59, 0.8); }
 h2 {
   font-size: 1.7rem; font-weight: 900; color: #FFFFFF;
   text-transform: uppercase; letter-spacing: 0.8px;
-  text-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
+  text-shadow: 0 0 16px rgba(0, 240, 255, 0.3);
 }
 
 .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .filter-btn {
-  background: rgba(16, 23, 42, 0.85); color: var(--muted);
+  background: rgba(15, 23, 42, 0.9); color: var(--muted);
   border: 1px solid var(--border); padding: 0.5rem 1rem;
   border-radius: 6px; cursor: pointer;
   font-family: var(--font-mono); font-weight: 700; font-size: 0.82rem;
@@ -192,8 +194,8 @@ h2 {
 }
 .filter-btn:hover { color: #FFFFFF; border-color: var(--cyan); }
 .filter-btn.active {
-  background: rgba(0, 240, 255, 0.16); color: var(--cyan);
-  border-color: var(--cyan); box-shadow: 0 0 16px rgba(0, 240, 255, 0.3);
+  background: rgba(0, 240, 255, 0.18); color: var(--cyan);
+  border-color: var(--cyan); box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
 }
 /* =========================================================
    GAMING PROJECT CARDS & UNCROPPED LOGO FRAMES
@@ -208,23 +210,22 @@ h2 {
 .card {
   position: relative;
   background: linear-gradient(175deg, rgba(16, 23, 42, 0.94) 0%, rgba(7, 10, 19, 0.98) 100%);
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  border: 1px solid rgba(56, 189, 248, 0.4);
   border-radius: 12px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.6),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    0 12px 30px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* Inner Glowing HUD Frame */
 .card::before {
   content: "";
   position: absolute;
   inset: 6px;
-  border: 1px solid rgba(0, 240, 255, 0.16);
+  border: 1px solid rgba(0, 240, 255, 0.2);
   border-radius: 8px;
   pointer-events: none;
   z-index: 2;
@@ -235,24 +236,23 @@ h2 {
   transform: translateY(-6px);
   border-color: var(--cyan);
   box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.75),
-    0 0 28px rgba(0, 240, 255, 0.28),
-    inset 0 0 20px rgba(0, 240, 255, 0.08);
+    0 16px 40px rgba(0, 0, 0, 0.8),
+    0 0 30px rgba(0, 240, 255, 0.32),
+    inset 0 0 22px rgba(0, 240, 255, 0.1);
 }
 
 .card:hover::before {
-  border-color: rgba(0, 240, 255, 0.55);
+  border-color: rgba(0, 240, 255, 0.6);
 }
 
 .card.hidden {
   display: none;
 }
 
-/* Fixed Uncropped Square Logo Container */
 .card-media {
-  height: 215px;
+  height: 220px;
   background: radial-gradient(circle at center, #131D36 0%, #05070E 100%);
-  border-bottom: 1px solid rgba(0, 240, 255, 0.25);
+  border-bottom: 1px solid rgba(0, 240, 255, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -260,6 +260,7 @@ h2 {
   position: relative;
 }
 
+/* Uncropped Square Logos for All Cards */
 .card-media > img {
   max-height: 155px;
   max-width: 155px;
@@ -267,8 +268,20 @@ h2 {
   height: auto;
   object-fit: contain;
   border-radius: 10px;
-  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.75));
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.8));
   transition: transform 0.25s ease;
+}
+
+/* Override Inline Cover Style on Christmas Wonderland Main Logo */
+#cw-active-img {
+  width: auto !important;
+  height: auto !important;
+  max-height: 125px !important;
+  max-width: 125px !important;
+  object-fit: contain !important;
+  margin-bottom: 38px !important;
+  border-radius: 10px !important;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.85)) !important;
 }
 
 .card:hover .card-media > img {
@@ -291,7 +304,7 @@ h2 {
   text-transform: uppercase;
   letter-spacing: 0.9px;
   color: var(--emerald);
-  text-shadow: 0 0 10px rgba(16, 185, 129, 0.35);
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
   margin-bottom: 0.45rem;
 }
 
@@ -321,9 +334,9 @@ h2 {
 
 .tag {
   font-family: var(--font-mono);
-  background: rgba(0, 240, 255, 0.1);
+  background: rgba(0, 240, 255, 0.12);
   color: var(--cyan);
-  border: 1px solid rgba(0, 240, 255, 0.32);
+  border: 1px solid rgba(0, 240, 255, 0.35);
   padding: 0.22rem 0.6rem;
   border-radius: 5px;
   font-size: 0.76rem;
@@ -333,7 +346,7 @@ h2 {
 .card-links {
   margin-top: auto;
   padding-top: 1rem;
-  border-top: 1px solid rgba(0, 240, 255, 0.2);
+  border-top: 1px solid rgba(0, 240, 255, 0.22);
   display: flex;
   justify-content: space-between;
   gap: 0.75rem;
@@ -351,7 +364,7 @@ h2 {
 
 .card-links a:hover {
   color: #FFFFFF;
-  text-shadow: 0 0 10px rgba(248, 183, 0, 0.7);
+  text-shadow: 0 0 12px rgba(248, 183, 0, 0.8);
 }
 
 /* =========================================================
@@ -365,9 +378,9 @@ h2 {
 
 .stat-box {
   position: relative;
-  background: linear-gradient(175deg, rgba(16, 23, 42, 0.9) 0%, rgba(7, 10, 19, 0.96) 100%);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  background: linear-gradient(175deg, rgba(16, 23, 42, 0.92) 0%, rgba(7, 10, 19, 0.98) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
   border-radius: 10px;
   padding: 1.4rem;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -376,7 +389,7 @@ h2 {
 .stat-box:hover {
   transform: translateY(-3px);
   border-color: var(--emerald);
-  box-shadow: 0 0 22px rgba(16, 185, 129, 0.22);
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.28);
 }
 
 .stat-box h3 {
@@ -397,7 +410,7 @@ h2 {
 
 .stat-box li {
   padding: 0.4rem 0;
-  border-bottom: 1px solid rgba(30, 41, 59, 0.75);
+  border-bottom: 1px solid rgba(30, 41, 59, 0.8);
 }
 
 .stat-box li:last-child {
