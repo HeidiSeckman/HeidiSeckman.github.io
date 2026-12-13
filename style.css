@@ -27,7 +27,7 @@ body {
 }
 
 /* =========================================================
-   3D GAMING HORIZON GRID + PURE-CSS PIXEL WEAPONS
+   3D GAMING HORIZON GRID + FLOATING CONTROLLER GLYPHS
    ========================================================= */
 #arcane-bg {
   position: fixed;
@@ -67,50 +67,31 @@ body {
   100% { background-position: 0 60px; }
 }
 
-/* Pure-CSS Pixel Diamond Sword + Emerald Pickaxe + Gold Crown + Potion Sprites */
+/* Floating Neon Controller Glyphs */
 #arcane-bg::after {
-  content: "";
+  content: "△      ✕      ◯      □      ✦      △      ◯      ✕      □      ✦";
   position: absolute;
-  top: 8%;
-  left: 6%;
-  width: 10px;
-  height: 10px;
-  background: transparent;
-  opacity: 0.65;
-  box-shadow:
-    /* Cyan Diamond Sword (Top Left) */
-    70px 0 #00F5D4, 80px 0 #00F5D4,
-    60px 10px #00F5D4, 70px 10px #7DF9FF, 80px 10px #00F5D4,
-    50px 20px #00F5D4, 60px 20px #7DF9FF, 70px 20px #00F5D4,
-    40px 30px #00F5D4, 50px 30px #7DF9FF, 60px 30px #00F5D4,
-    10px 30px #FEE440, 30px 40px #00F5D4, 40px 40px #7DF9FF,
-    20px 40px #FEE440, 30px 50px #FEE440, 40px 60px #FEE440,
-    10px 50px #A16207, 0px 60px #FEE440,
-
-    /* Emerald Pickaxe (Top Right - 75vw offset) */
-    72vw 10px #10B981, calc(72vw + 10px) 10px #10B981, calc(72vw + 20px) 10px #34D399, calc(72vw + 30px) 10px #10B981, calc(72vw + 40px) 10px #10B981,
-    calc(72vw - 10px) 20px #10B981, calc(72vw + 20px) 20px #A16207, calc(72vw + 50px) 20px #10B981,
-    calc(72vw + 20px) 30px #A16207,
-    calc(72vw + 20px) 40px #A16207,
-    calc(72vw + 20px) 50px #A16207,
-    calc(72vw + 20px) 60px #A16207,
-
-    /* Legendary Gold Crown (Mid Left) */
-    4vw 42vh #FEE440, calc(4vw + 20px) 42vh #FEE440, calc(4vw + 40px) 42vh #FEE440,
-    4vw calc(42vh + 10px) #FEE440, calc(4vw + 10px) calc(42vh + 10px) #F59E0B, calc(4vw + 20px) calc(42vh + 10px) #FEE440, calc(4vw + 30px) calc(42vh + 10px) #F59E0B, calc(4vw + 40px) calc(42vh + 10px) #FEE440,
-    4vw calc(42vh + 20px) #F15BB5, calc(4vw + 10px) calc(42vh + 20px) #FEE440, calc(4vw + 20px) calc(42vh + 20px) #00F5D4, calc(4vw + 30px) calc(42vh + 20px) #FEE440, calc(4vw + 40px) calc(42vh + 20px) #F15BB5,
-
-    /* Arcane Health Potion (Mid Right) */
-    82vw 48vh #A16207, calc(82vw + 10px) 48vh #A16207,
-    calc(82vw - 10px) calc(48vh + 10px) #9B5DE5, 82vw calc(48vh + 10px) #F15BB5, calc(82vw + 10px) calc(48vh + 10px) #F15BB5, calc(82vw + 20px) calc(48vh + 10px) #9B5DE5,
-    calc(82vw - 10px) calc(48vh + 20px) #9B5DE5, 82vw calc(48vh + 20px) #F15BB5, calc(82vw + 10px) calc(48vh + 20px) #F15BB5, calc(82vw + 20px) calc(48vh + 20px) #9B5DE5,
-    82vw calc(48vh + 30px) #9B5DE5, calc(82vw + 10px) calc(48vh + 30px) #9B5DE5;
-  animation: pixelBob 5s ease-in-out infinite alternate;
+  left: 0;
+  right: 0;
+  bottom: -10%;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 5vw;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(0, 245, 212, 0.32);
+  text-shadow:
+    12vw -25vh 0 rgba(241, 91, 181, 0.25),
+    -15vw -55vh 0 rgba(155, 93, 229, 0.28),
+    8vw -80vh 0 rgba(254, 228, 64, 0.22);
+  animation: riseGlyphs 18s linear infinite;
 }
 
-@keyframes pixelBob {
-  0% { transform: translateY(0px); }
-  100% { transform: translateY(-18px); }
+@keyframes riseGlyphs {
+  0% { transform: translateY(0); opacity: 0.2; }
+  50% { opacity: 0.65; }
+  100% { transform: translateY(-110vh); opacity: 0.15; }
 }
 
 .container { max-width: 1140px; margin: 0 auto; position: relative; z-index: 1; }
@@ -260,7 +241,6 @@ h2 {
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* Inner Glowing Arcade Trim */
 .card::before {
   content: "";
   position: absolute;
@@ -312,7 +292,7 @@ h2 {
   transition: transform 0.25s ease;
 }
 
-/* Override Inline Cover Style on Christmas Wonderland Main Logo */
+/* Keep Christmas Wonderland Main Logo Uncropped Above Thumbnails */
 #cw-active-img {
   width: auto !important;
   height: auto !important;
