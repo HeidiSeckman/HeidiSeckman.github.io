@@ -1,18 +1,14 @@
 :root {
-  --bg: #060913;
-  --surface: #0D1323;
-  --surface-elevated: #131C33;
-  --surface-deep: #04060D;
+  --bg: #05070E;
+  --surface: #0C1222;
+  --surface-card: #10172A;
   --border: #1E293B;
-  --border-bright: #334155;
-
   --emerald: #10B981;
-  --cyan: #38BDF8;
+  --cyan: #00F0FF;
   --gold: #F8B700;
-  --ember: #F97316;
-  --violet: #A855F7;
-
-  --text: #F1F5F9;
+  --ember: #FF6B00;
+  --purple: #A855F7;
+  --text: #F8FAFC;
   --muted: #94A3B8;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -28,219 +24,179 @@ body {
   line-height: 1.65;
   padding: 0 1.25rem;
   overflow-x: hidden;
-  position: relative;
+  min-height: 100vh;
 }
 
-/* Floating Multi-Game Pixel Weapons & Runes Backdrop */
+/* =========================================================
+   FULL-SCREEN GAMING ARENA + FLOATING PIXEL WEAPONS BACKDROP
+   ========================================================= */
 #arcane-bg {
   position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -2;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.12) 0%, transparent 40%),
-    radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.13) 0%, transparent 42%),
-    radial-gradient(circle at 50% 85%, rgba(249, 115, 22, 0.09) 0%, transparent 48%),
-    radial-gradient(circle at 80% 75%, rgba(248, 183, 0, 0.08) 0%, transparent 40%),
-    #060913;
+    radial-gradient(ellipse at 50% -10%, rgba(0, 240, 255, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse at 10% 45%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),
+    radial-gradient(ellipse at 90% 65%, rgba(168, 85, 247, 0.16) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 105%, rgba(255, 107, 0, 0.16) 0%, transparent 50%),
+    #05070E;
 }
 
+/* Full-Page Cyber Grid */
 #arcane-bg::before {
   content: "";
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
 }
 
+/* Floating Minecraft Diamond Swords, Pickaxes, Shields & Arcane Runes */
 #arcane-bg::after {
   content: "";
   position: absolute;
-  inset: -100px;
-  opacity: 0.22;
+  top: -400px; left: -400px;
+  width: calc(100vw + 800px);
+  height: calc(100vh + 800px);
+  opacity: 0.35;
   background-repeat: repeat;
-  background-size: 360px 360px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke-width='2'%3E%3Cpath d='M58 34h12v12H58zM46 46h12v12H46zM34 58h12v12H34zM22 70h12v12H22zM18 58h12v12H18zM34 74h12v12H34zM14 82h10v10H14z' stroke='%2310B981' fill='rgba(16,185,129,0.12)'/%3E%3Cpath d='M255 62l-14 14 14 14M285 62l14 14-14 14M274 56l-8 40' stroke='%2338BDF8' stroke-linecap='round'/%3E%3Cpath d='M165 165h36v10h-13v32h-10v-32h-13zM155 175h10v10h-10zM201 175h10v10h-10z' stroke='%23F97316' fill='rgba(249,115,22,0.1)'/%3E%3Cpolygon points='75,255 92,275 75,295 58,275' stroke='%23F8B700' fill='rgba(248,183,0,0.08)'/%3E%3Ccircle cx='75' cy='275' r='3' fill='%23F8B700'/%3E%3Crect x='250' y='245' width='48' height='28' rx='10' stroke='%23A855F7' fill='rgba(168,85,247,0.08)'/%3E%3C/g%3E%3C/svg%3E");
-  animation: floatArsenal 42s linear infinite;
+  background-size: 400px 400px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='400' height='400' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke-width='2'%3E%3C!-- Diamond Sword --%3E%3Cpath d='M76 28h12v12H76zM64 40h12v12H64zM52 52h12v12H52zM40 64h12v12H40zM32 56h10v10H32zM48 72h10v10H48zM28 76h12v12H28z' stroke='%2300F0FF' fill='rgba(0,240,255,0.18)'/%3E%3C!-- Enchanted Pickaxe --%3E%3Cpath d='M260 50h44v12h-16v38h-12V62h-16zM248 62h12v12h-12zM304 62h12v12h-12z' stroke='%2310B981' fill='rgba(16,185,129,0.18)'/%3E%3C!-- Legendary Gold Shield / Crest --%3E%3Cpath d='M180 175h32v24l-16 14-16-14z' stroke='%23F8B700' fill='rgba(248,183,0,0.15)'/%3E%3C!-- Potion Bottle --%3E%3Cpath d='M68 255h14v8h-14zM60 263h30v26H60z' stroke='%23A855F7' fill='rgba(168,85,247,0.18)'/%3E%3C!-- Code Brackets --%3E%3Cpath d='M285 265l-16 16 16 16M325 265l16 16-16 16M310 258l-10 46' stroke='%23FF6B00' stroke-width='2.5' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+  animation: driftWeapons 35s linear infinite;
 }
 
-@keyframes floatArsenal {
-  0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(-180px, -180px, 0); }
+@keyframes driftWeapons {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(400px, 400px); }
 }
 
-.container { max-width: 1140px; margin: 0 auto; }
+.container { max-width: 1140px; margin: 0 auto; position: relative; z-index: 1; }
 
-/* Header & Nav */
+/* Gaming HUD Header */
 header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.25rem 1.5rem;
-  margin-top: 1rem;
-  background: rgba(13, 19, 35, 0.78);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.15rem 1.5rem; margin-top: 1.25rem;
+  background: rgba(12, 18, 34, 0.85);
   backdrop-filter: blur(12px);
-  border: 1px solid var(--border-bright);
-  border-radius: 14px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-  flex-wrap: wrap;
-  gap: 1rem;
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.12), inset 0 0 15px rgba(0, 240, 255, 0.05);
+  border-radius: 12px;
+  flex-wrap: wrap; gap: 1rem;
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-family: var(--font-mono);
-  font-weight: 800;
-  font-size: 1.05rem;
-  letter-spacing: 0.6px;
-  background: linear-gradient(90deg, #FFFFFF 0%, var(--cyan) 55%, var(--emerald) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  display: flex; align-items: center; gap: 0.75rem;
+  font-family: var(--font-mono); font-weight: 900; font-size: 1.15rem;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: #FFFFFF; text-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
 }
 
 .brand-logo {
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
+  width: 40px; height: 40px; border-radius: 8px;
   border: 2px solid var(--cyan);
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
   object-fit: cover;
 }
 
 nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 nav a {
-  color: var(--muted);
-  text-decoration: none;
-  padding: 0.45rem 0.85rem;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  transition: all 0.2s ease;
+  color: var(--text); text-decoration: none;
+  padding: 0.45rem 0.9rem; border-radius: 6px;
+  font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  border: 1px solid transparent; transition: all 0.2s ease;
 }
 
 nav a:hover {
-  color: #FFFFFF;
-  background: rgba(56, 189, 248, 0.12);
-  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+  color: var(--cyan);
+  background: rgba(0, 240, 255, 0.1);
+  border-color: rgba(0, 240, 255, 0.4);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
 }
 
-/* Hero & Filters */
-.hero { padding: 4.25rem 0 3.5rem; border-bottom: 1px solid var(--border); }
+/* Hero Banner */
+.hero { padding: 4.5rem 0 3.5rem; border-bottom: 1px solid rgba(0, 240, 255, 0.2); }
 
 .badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+  display: inline-block;
   font-family: var(--font-mono);
-  background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.14));
-  border: 1px solid rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid var(--emerald);
   color: var(--emerald);
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 0.4rem 0.95rem;
-  border-radius: 999px;
-  margin-bottom: 1.25rem;
+  font-size: 0.82rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 1px;
+  padding: 0.4rem 1rem; border-radius: 6px; margin-bottom: 1.25rem;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.25);
 }
 
 .hero h1 {
-  font-size: clamp(2.1rem, 4.4vw, 3.25rem);
-  font-weight: 800;
-  line-height: 1.12;
-  margin-bottom: 1.15rem;
-  color: #FFFFFF;
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 900; line-height: 1.1;
+  margin-bottom: 1.15rem; color: #FFFFFF;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
 }
 
 .hero h1 span {
-  background: linear-gradient(90deg, var(--cyan) 0%, var(--emerald) 50%, var(--gold) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--cyan);
+  text-shadow: 0 0 24px rgba(0, 240, 255, 0.45);
 }
 
-.hero p { max-width: 720px; color: var(--muted); font-size: 1.08rem; margin-bottom: 2rem; }
+.hero p { max-width: 700px; color: var(--muted); font-size: 1.1rem; margin-bottom: 2rem; }
 .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
 
 .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.78rem 1.5rem;
-  border-radius: 9px;
-  font-weight: 700;
-  text-decoration: none;
-  font-size: 0.95rem;
-  transition: all 0.2s ease;
+  display: inline-block; padding: 0.8rem 1.6rem; border-radius: 8px;
+  font-family: var(--font-mono); font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.6px; text-decoration: none; font-size: 0.9rem; transition: all 0.2s ease;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--emerald) 0%, #059669 100%);
-  color: #04100B;
-  border: 1px solid #34D399;
-  box-shadow: 0 0 22px rgba(16, 185, 129, 0.35);
+  background: linear-gradient(135deg, var(--cyan) 0%, #0284C7 100%);
+  color: #030712; border: 1px solid #7DD3FC;
+  box-shadow: 0 0 22px rgba(0, 240, 255, 0.4);
 }
-
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(16, 185, 129, 0.55); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 32px rgba(0, 240, 255, 0.7); }
 
 .btn-secondary {
-  background: rgba(19, 28, 51, 0.85);
-  color: var(--text);
-  border: 1px solid var(--border-bright);
+  background: rgba(16, 23, 42, 0.9); color: #FFFFFF;
+  border: 1px solid rgba(248, 183, 0, 0.5);
+  box-shadow: 0 0 15px rgba(248, 183, 0, 0.15);
 }
+.btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
 
-.btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
-
-section { padding: 3.75rem 0; border-bottom: 1px solid var(--border); }
-
+section { padding: 3.75rem 0; border-bottom: 1px solid rgba(30, 41, 59, 0.8); }
 .section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 2.25rem;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem; margin-bottom: 2.25rem;
 }
 
-h2 { font-size: 1.65rem; font-weight: 800; color: #FFFFFF; display: flex; align-items: center; gap: 0.65rem; }
-h2::before { content: "//"; font-family: var(--font-mono); color: var(--cyan); font-size: 1.25rem; }
-
-.filters {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  background: rgba(13, 19, 35, 0.75);
-  padding: 0.35rem;
-  border-radius: 10px;
-  border: 1px solid var(--border);
+h2 {
+  font-size: 1.7rem; font-weight: 900; color: #FFFFFF;
+  text-transform: uppercase; letter-spacing: 0.8px;
+  text-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
 }
 
+.filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .filter-btn {
-  background: transparent;
-  color: var(--muted);
-  border: 1px solid transparent;
-  padding: 0.45rem 0.95rem;
-  border-radius: 7px;
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 0.8rem;
-  transition: all 0.2s ease;
+  background: rgba(16, 23, 42, 0.85); color: var(--muted);
+  border: 1px solid var(--border); padding: 0.5rem 1rem;
+  border-radius: 6px; cursor: pointer;
+  font-family: var(--font-mono); font-weight: 700; font-size: 0.82rem;
+  text-transform: uppercase; transition: all 0.2s ease;
 }
-
-.filter-btn:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.05); }
-
+.filter-btn:hover { color: #FFFFFF; border-color: var(--cyan); }
 .filter-btn.active {
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(16, 185, 129, 0.2));
-  color: #FFFFFF;
-  border-color: rgba(56, 189, 248, 0.5);
+  background: rgba(0, 240, 255, 0.16); color: var(--cyan);
+  border-color: var(--cyan); box-shadow: 0 0 16px rgba(0, 240, 255, 0.3);
 }
 /* =========================================================
-   PROJECT CARDS (EQUAL HEIGHT, TOP ACCENT & HOVER GLOW)
+   GAMING PROJECT CARDS & UNCROPPED LOGO FRAMES
    ========================================================= */
 .projects-grid {
   display: grid;
@@ -251,65 +207,72 @@ h2::before { content: "//"; font-family: var(--font-mono); color: var(--cyan); f
 
 .card {
   position: relative;
-  background: linear-gradient(165deg, rgba(19, 28, 51, 0.92) 0%, rgba(10, 15, 28, 0.96) 100%);
-  border: 1px solid var(--border-bright);
-  border-radius: 14px;
+  background: linear-gradient(175deg, rgba(16, 23, 42, 0.94) 0%, rgba(7, 10, 19, 0.98) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 12px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.card::after {
+/* Inner Glowing HUD Frame */
+.card::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--emerald), var(--cyan), var(--ember));
-  opacity: 0.75;
-  transition: opacity 0.25s ease;
+  inset: 6px;
+  border: 1px solid rgba(0, 240, 255, 0.16);
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: 2;
+  transition: border-color 0.25s ease;
 }
 
 .card:hover {
   transform: translateY(-6px);
   border-color: var(--cyan);
   box-shadow:
-    0 18px 40px rgba(0, 0, 0, 0.65),
-    0 0 26px rgba(56, 189, 248, 0.22);
+    0 16px 40px rgba(0, 0, 0, 0.75),
+    0 0 28px rgba(0, 240, 255, 0.28),
+    inset 0 0 20px rgba(0, 240, 255, 0.08);
 }
 
-.card:hover::after {
-  opacity: 1;
+.card:hover::before {
+  border-color: rgba(0, 240, 255, 0.55);
 }
 
 .card.hidden {
   display: none;
 }
 
+/* Fixed Uncropped Square Logo Container */
 .card-media {
-  height: 210px;
-  background: radial-gradient(circle at center, rgba(56, 189, 248, 0.12) 0%, rgba(6, 9, 19, 0.95) 75%);
-  border-bottom: 1px solid var(--border);
+  height: 215px;
+  background: radial-gradient(circle at center, #131D36 0%, #05070E 100%);
+  border-bottom: 1px solid rgba(0, 240, 255, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
+  padding: 1rem;
   position: relative;
-  overflow: hidden;
 }
 
 .card-media > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.35s ease;
+  max-height: 155px;
+  max-width: 155px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.75));
+  transition: transform 0.25s ease;
 }
 
 .card:hover .card-media > img {
-  transform: scale(1.04);
+  transform: scale(1.06);
 }
 
 .card-body {
@@ -322,66 +285,57 @@ h2::before { content: "//"; font-family: var(--font-mono); color: var(--cyan); f
 }
 
 .status-tag {
-  display: inline-block;
-  align-self: flex-start;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.8px;
+  letter-spacing: 0.9px;
   color: var(--emerald);
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  padding: 0.22rem 0.6rem;
-  border-radius: 6px;
-  margin-bottom: 0.65rem;
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.35);
+  margin-bottom: 0.45rem;
 }
 
 .card h3 {
-  font-size: 1.22rem;
+  font-size: 1.24rem;
   font-weight: 800;
   color: #FFFFFF;
-  margin-bottom: 0.85rem;
-  line-height: 1.3;
+  margin-bottom: 0.8rem;
 }
 
 .spec-line {
-  font-size: 0.89rem;
+  font-size: 0.9rem;
   color: var(--muted);
   margin-bottom: 0.55rem;
-  line-height: 1.55;
 }
 
 .spec-line strong {
-  color: #E2E8F0;
-  font-weight: 700;
+  color: var(--text);
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin: 1.1rem 0 1.35rem;
+  margin: 1rem 0 1.25rem;
 }
 
 .tag {
   font-family: var(--font-mono);
-  background: rgba(56, 189, 248, 0.09);
+  background: rgba(0, 240, 255, 0.1);
   color: var(--cyan);
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  padding: 0.24rem 0.6rem;
-  border-radius: 6px;
-  font-size: 0.74rem;
+  border: 1px solid rgba(0, 240, 255, 0.32);
+  padding: 0.22rem 0.6rem;
+  border-radius: 5px;
+  font-size: 0.76rem;
   font-weight: 700;
 }
 
 .card-links {
   margin-top: auto;
   padding-top: 1rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid rgba(0, 240, 255, 0.2);
   display: flex;
   justify-content: space-between;
-  align-items: center;
   gap: 0.75rem;
   flex-wrap: wrap;
 }
@@ -390,24 +344,18 @@ h2::before { content: "//"; font-family: var(--font-mono); color: var(--cyan); f
   font-family: var(--font-mono);
   color: var(--gold);
   text-decoration: none;
-  font-size: 0.84rem;
-  font-weight: 700;
-  padding: 0.35rem 0.65rem;
-  border-radius: 6px;
-  background: rgba(248, 183, 0, 0.08);
-  border: 1px solid rgba(248, 183, 0, 0.25);
+  font-size: 0.86rem;
+  font-weight: 800;
   transition: all 0.2s ease;
 }
 
 .card-links a:hover {
-  background: rgba(248, 183, 0, 0.18);
-  border-color: var(--gold);
   color: #FFFFFF;
-  transform: translateX(2px);
+  text-shadow: 0 0 10px rgba(248, 183, 0, 0.7);
 }
 
 /* =========================================================
-   ENGINEERING TELEMETRY & SKILLS GRID
+   STATS BOXES & FOOTER
    ========================================================= */
 .stats-grid {
   display: grid;
@@ -417,39 +365,39 @@ h2::before { content: "//"; font-family: var(--font-mono); color: var(--cyan); f
 
 .stat-box {
   position: relative;
-  background: linear-gradient(165deg, rgba(19, 28, 51, 0.85) 0%, rgba(10, 15, 28, 0.95) 100%);
-  border: 1px solid var(--border-bright);
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(175deg, rgba(16, 23, 42, 0.9) 0%, rgba(7, 10, 19, 0.96) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+  padding: 1.4rem;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .stat-box:hover {
   transform: translateY(-3px);
   border-color: var(--emerald);
-  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.16);
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.22);
 }
 
 .stat-box h3 {
   font-family: var(--font-mono);
-  color: var(--cyan);
-  font-size: 0.9rem;
+  color: var(--emerald);
+  font-size: 0.92rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.8px;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.8rem;
 }
 
 .stat-box ul {
   list-style: none;
   color: var(--text);
-  font-size: 0.92rem;
+  font-size: 0.94rem;
 }
 
 .stat-box li {
-  padding: 0.45rem 0;
-  border-bottom: 1px solid rgba(30, 41, 59, 0.85);
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(30, 41, 59, 0.75);
 }
 
 .stat-box li:last-child {
@@ -457,15 +405,11 @@ h2::before { content: "//"; font-family: var(--font-mono); color: var(--cyan); f
 }
 
 .about-text {
-  max-width: 800px;
+  max-width: 780px;
   color: var(--muted);
-  font-size: 1.05rem;
-  line-height: 1.75;
+  font-size: 1.04rem;
 }
 
-/* =========================================================
-   FOOTER
-   ========================================================= */
 footer {
   padding: 2.5rem 0 3.5rem;
   text-align: center;
@@ -475,7 +419,7 @@ footer {
 
 .disclaimer {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  margin-top: 0.5rem;
-  opacity: 0.7;
+  font-size: 0.78rem;
+  margin-top: 0.45rem;
+  opacity: 0.75;
 }
