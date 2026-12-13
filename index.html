@@ -245,129 +245,76 @@
               <span class="tag">C# (BepInEx)</span>
             </div>
             <div class="card-links">
-              <a id="cw-primary-link" href="https://www.curseforge.com/members/heidiseckman/projects" target="_blank" rel="noopener">CurseForge (Minecraft) &rarr;</a>
+              <a id="cw-primary-link" href="https://www.curseforge.com/members/heidiseckman/projects" target="_blank" rel="noopener">CurseForge (Projects) &rarr;</a>
               <a id="cw-github-link" href="https://github.com/HeidiSeckman" target="_blank" rel="noopener">GitHub Repo &rarr;</a>
             </div>
           </div>
         </article>
-        <script>
-          const cwData = {
-            overview: {
-              img: 'logo-wonderland.png',
-              status: 'Shipped &bull; Multi-Game Holiday Series',
-              title: 'Christmas Wonderland &mdash; Cross-Engine Mod Series',
-              tags: ['Java (Fabric / Mixins)', 'C# (SMAPI)', 'C# (tModLoader)', 'C# (BepInEx)'],
-              linkText: 'CurseForge (Minecraft) &rarr;',
-              linkUrl: 'https://www.curseforge.com/members/heidiseckman/projects'
-            },
-            mc: {
-              img: 'logo-wonderland-mc.png',
-              status: 'Shipped &bull; Java (Fabric API)',
-              title: 'Christmas Wonderland &mdash; Minecraft Edition',
-              tags: ['Java 21', 'Fabric API', 'Mixins', 'FeatureRenderer', 'NBT Worldgen'],
-              linkText: 'View on CurseForge &rarr;',
-              linkUrl: 'https://www.curseforge.com/minecraft/mc-mods/christmas-wonderland/preview'
-            },
-            sdv: {
-              img: 'logo-wonderland-sdv.png',
-              status: 'In Development &bull; C# (SMAPI)',
-              title: 'Christmas Wonderland &mdash; Stardew Valley Edition',
-              tags: ['C#', 'SMAPI', 'Content Patcher', 'SpriteBatch Rendering'],
-              linkText: 'View on Nexus Mods &rarr;',
-              linkUrl: 'https://nexusmods.com'
-            },
-            terraria: {
-              img: 'logo-wonderland-terraria.png',
-              status: 'In Development &bull; C# (tModLoader)',
-              title: 'Christmas Wonderland &mdash; Terraria Edition',
-              tags: ['C#', 'tModLoader', 'ModSystem', 'Custom ModNPC AI'],
-              linkText: 'View on Steam Workshop &rarr;',
-              linkUrl: 'https://steamcommunity.com'
-            },
-            lc: {
-              img: 'logo-wonderland-lc.png',
-              status: 'In Development &bull; C# (BepInEx)',
-              title: 'Christmas Wonderland &mdash; Lethal Company Edition',
-              tags: ['C#', 'BepInEx', 'Harmony Patches', 'Unity Netcode'],
-              linkText: 'View on Thunderstore &rarr;',
-              linkUrl: 'https://thunderstore.io'
-            }
-          };
+<script>
+  const cwData = {
+    overview: {
+      img: 'logo-wonderland.png',
+      status: 'Shipped &bull; Multi-Game Holiday Series',
+      title: 'Christmas Wonderland &mdash; Cross-Engine Mod Series',
+      tags: ['Java (Fabric / Mixins)', 'C# (SMAPI)', 'C# (tModLoader)', 'C# (BepInEx)'],
+      linkText: 'CurseForge (Projects) &rarr;',
+      linkUrl: 'https://curseforge.com',
+      githubUrl: 'https://github.com/HeidiSeckman'
+    },
+    mc: {
+      img: 'logo-wonderland-mc.png',
+      status: 'Shipped &bull; Java (Fabric API)',
+      title: 'Christmas Wonderland &mdash; Minecraft Edition',
+      tags: ['Java 21', 'Fabric API', 'Mixins', 'FeatureRenderer', 'NBT Worldgen'],
+      linkText: 'View on CurseForge &rarr;',
+      linkUrl: 'https://www.curseforge.com/minecraft/mc-mods/christmas-wonderland/preview',
+      githubUrl: 'https://github.com/HeidiSeckman/Christmas-wonderland'
+    },
+    sdv: {
+      img: 'logo-wonderland-sdv.png',
+      status: 'In Development &bull; C# (SMAPI)',
+      title: 'Christmas Wonderland &mdash; Stardew Valley Edition',
+      tags: ['C#', 'SMAPI', 'Content Patcher', 'SpriteBatch Rendering'],
+      linkText: 'View on Nexus Mods &rarr;',
+      linkUrl: 'https://nexusmods.com',
+      githubUrl: 'https://github.com'
+    },
+    terraria: {
+      img: 'logo-wonderland-terraria.png',
+      status: 'In Development &bull; C# (tModLoader)',
+      title: 'Christmas Wonderland &mdash; Terraria Edition',
+      tags: ['C#', 'tModLoader', 'ModSystem', 'Custom ModNPC AI'],
+      linkText: 'View on Steam Workshop &rarr;',
+      linkUrl: 'https://steamcommunity.com',
+      githubUrl: 'https://github.com'
+    },
+    lc: {
+      img: 'logo-wonderland-lc.png',
+      status: 'In Development &bull; C# (BepInEx)',
+      title: 'Christmas Wonderland &mdash; Lethal Company Edition',
+      tags: ['C#', 'BepInEx', 'Harmony Patches', 'Unity Netcode'],
+      linkText: 'View on Thunderstore &rarr;',
+      linkUrl: 'https://thunderstore.io',
+      githubUrl: 'https://github.com'
+    }
+  };
 
-          function selectCWEdition(key) {
-            const d = cwData[key];
-            document.getElementById('cw-active-img').src = d.img;
-            document.getElementById('cw-status').innerHTML = d.status;
-            document.getElementById('cw-title').innerHTML = d.title;
-            document.getElementById('cw-primary-link').innerHTML = d.linkText;
-            document.getElementById('cw-primary-link').href = d.linkUrl;
-            document.getElementById('cw-tags').innerHTML = d.tags.map(t => `<span class="tag">${t}</span>`).join('');
+  function selectCWEdition(key) {
+    const d = cwData[key];
+    document.getElementById('cw-active-img').src = d.img;
+    document.getElementById('cw-status').innerHTML = d.status;
+    document.getElementById('cw-title').innerHTML = d.title;
+    document.getElementById('cw-primary-link').innerHTML = d.linkText;
+    document.getElementById('cw-primary-link').href = d.linkUrl;
+    document.getElementById('cw-github-link').href = d.githubUrl;
+    document.getElementById('cw-tags').innerHTML = d.tags.map(t => `<span class="tag">${t}</span>`).join('');
 
-            const keys = ['overview', 'mc', 'sdv', 'terraria', 'lc'];
-            document.querySelectorAll('#cw-active-img + div button').forEach((btn, i) => {
-              btn.style.borderColor = keys[i] === key ? '#38bdf8' : 'transparent';
-            });
-          }
-        </script>
-        <script>
-          const cwData = {
-            overview: {
-              img: 'logo-wonderland.png',
-              status: 'Shipped &bull; Multi-Game Holiday Series',
-              title: 'Christmas Wonderland &mdash; Cross-Engine Mod Series',
-              tags: ['Java (Fabric / Mixins)', 'C# (SMAPI)', 'C# (tModLoader)', 'C# (BepInEx)'],
-              linkText: 'CurseForge (Minecraft) &rarr;',
-              linkUrl: 'https://curseforge.com'
-            },
-            mc: {
-              img: 'logo-wonderland-mc.png',
-              status: 'Shipped &bull; Java (Fabric API)',
-              title: 'Christmas Wonderland &mdash; Minecraft Edition',
-              tags: ['Java 21', 'Fabric API', 'Mixins', 'FeatureRenderer', 'NBT Worldgen'],
-              linkText: 'View on CurseForge &rarr;',
-              linkUrl: 'https://curseforge.com'
-            },
-            sdv: {
-              img: 'logo-wonderland-sdv.png',
-              status: 'In Development &bull; C# (SMAPI)',
-              title: 'Christmas Wonderland &mdash; Stardew Valley Edition',
-              tags: ['C#', 'SMAPI', 'Content Patcher', 'SpriteBatch Rendering'],
-              linkText: 'View on Nexus Mods &rarr;',
-              linkUrl: 'https://nexusmods.com'
-            },
-            terraria: {
-              img: 'logo-wonderland-terraria.png',
-              status: 'In Development &bull; C# (tModLoader)',
-              title: 'Christmas Wonderland &mdash; Terraria Edition',
-              tags: ['C#', 'tModLoader', 'ModSystem', 'Custom ModNPC AI'],
-              linkText: 'View on Steam Workshop &rarr;',
-              linkUrl: 'https://steamcommunity.com'
-            },
-            lc: {
-              img: 'logo-wonderland-lc.png',
-              status: 'In Development &bull; C# (BepInEx)',
-              title: 'Christmas Wonderland &mdash; Lethal Company Edition',
-              tags: ['C#', 'BepInEx', 'Harmony Patches', 'Unity Netcode'],
-              linkText: 'View on Thunderstore &rarr;',
-              linkUrl: 'https://thunderstore.io'
-            }
-          };
-
-          function selectCWEdition(key) {
-            const d = cwData[key];
-            document.getElementById('cw-active-img').src = d.img;
-            document.getElementById('cw-status').innerHTML = d.status;
-            document.getElementById('cw-title').innerHTML = d.title;
-            document.getElementById('cw-primary-link').innerHTML = d.linkText;
-            document.getElementById('cw-primary-link').href = d.linkUrl;
-            document.getElementById('cw-tags').innerHTML = d.tags.map(t => `<span class="tag">${t}</span>`).join('');
-
-            const keys = ['overview', 'mc', 'sdv', 'terraria', 'lc'];
-            document.querySelectorAll('#cw-active-img + div button').forEach((btn, i) => {
-              btn.style.borderColor = keys[i] === key ? '#38bdf8' : 'transparent';
-            });
-          }
-        </script>
+    const keys = ['overview', 'mc', 'sdv', 'terraria', 'lc'];
+    document.querySelectorAll('#cw-active-img + div button').forEach((btn, i) => {
+      btn.style.borderColor = keys[i] === key ? '#38bdf8' : 'transparent';
+    });
+  }
+</script>
       </div>
     </section>
     <section id="specs">
