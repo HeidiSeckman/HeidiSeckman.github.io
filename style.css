@@ -18,6 +18,10 @@ html { scroll-behavior: smooth; }
 
 body {
   background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(155, 93, 229, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 80% 15%, rgba(0, 245, 212, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 50% 95%, rgba(241, 91, 181, 0.22) 0%, transparent 50%);
   color: var(--text);
   font-family: var(--font-sans);
   line-height: 1.65;
@@ -26,32 +30,17 @@ body {
   min-height: 100vh;
 }
 
-/* =========================================================
-   3D GAMING HORIZON GRID + FLOATING CONTROLLER GLYPHS
-   ========================================================= */
-#arcane-bg {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(155, 93, 229, 0.22) 0%, transparent 45%),
-    radial-gradient(circle at 80% 15%, rgba(0, 245, 212, 0.18) 0%, transparent 45%),
-    radial-gradient(circle at 50% 95%, rgba(241, 91, 181, 0.22) 0%, transparent 50%),
-    #05060D;
-}
+#arcane-bg { display: none !important; }
 
-/* 3D Perspective Neon Gaming Grid Floor */
-#arcane-bg::before {
+body::before {
   content: "";
-  position: absolute;
+  position: fixed;
   left: -50%;
   right: -50%;
   bottom: -20%;
   height: 75vh;
+  z-index: -2;
+  pointer-events: none;
   background-image:
     linear-gradient(to right, rgba(0, 245, 212, 0.18) 2px, transparent 2px),
     linear-gradient(to bottom, rgba(241, 91, 181, 0.18) 2px, transparent 2px);
@@ -67,36 +56,36 @@ body {
   100% { background-position: 0 60px; }
 }
 
-/* Floating Neon Controller Glyphs */
-#arcane-bg::after {
+body::after {
   content: "△      ✕      ◯      □      ✦      △      ◯      ✕      □      ✦";
-  position: absolute;
+  position: fixed;
   left: 0;
   right: 0;
   bottom: -10%;
+  z-index: -1;
+  pointer-events: none;
   text-align: center;
   font-family: var(--font-mono);
   font-size: 2.2rem;
   font-weight: 900;
   letter-spacing: 5vw;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(0, 245, 212, 0.32);
+  -webkit-text-stroke: 1.5px rgba(0, 245, 212, 0.35);
   text-shadow:
-    12vw -25vh 0 rgba(241, 91, 181, 0.25),
-    -15vw -55vh 0 rgba(155, 93, 229, 0.28),
-    8vw -80vh 0 rgba(254, 228, 64, 0.22);
+    12vw -25vh 0 rgba(241, 91, 181, 0.28),
+    -15vw -55vh 0 rgba(155, 93, 229, 0.32),
+    8vw -80vh 0 rgba(254, 228, 64, 0.25);
   animation: riseGlyphs 18s linear infinite;
 }
 
 @keyframes riseGlyphs {
-  0% { transform: translateY(0); opacity: 0.2; }
-  50% { opacity: 0.65; }
-  100% { transform: translateY(-110vh); opacity: 0.15; }
+  0% { transform: translateY(0); opacity: 0.25; }
+  50% { opacity: 0.75; }
+  100% { transform: translateY(-110vh); opacity: 0.2; }
 }
 
 .container { max-width: 1140px; margin: 0 auto; position: relative; z-index: 1; }
 
-/* Neon Arcade / RPG HUD Header */
 header {
   display: flex; justify-content: space-between; align-items: center;
   padding: 1.15rem 1.5rem; margin-top: 1.25rem;
@@ -141,7 +130,6 @@ nav a:hover {
   box-shadow: 0 0 14px rgba(0, 245, 212, 0.35);
 }
 
-/* Hero Banner */
 .hero { padding: 4.5rem 0 3.5rem; border-bottom: 1px solid rgba(155, 93, 229, 0.3); }
 
 .badge {
@@ -217,9 +205,6 @@ h2 {
   color: #FFFFFF; border-color: var(--cyan);
   box-shadow: 0 0 18px rgba(0, 245, 212, 0.35);
 }
-/* =========================================================
-   NEON ARCADE / RPG CARDS & UNCROPPED LOGO FRAMES
-   ========================================================= */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -261,13 +246,8 @@ h2 {
     inset 0 0 22px rgba(155, 93, 229, 0.15);
 }
 
-.card:hover::before {
-  border-color: rgba(241, 91, 181, 0.6);
-}
-
-.card.hidden {
-  display: none;
-}
+.card:hover::before { border-color: rgba(241, 91, 181, 0.6); }
+.card.hidden { display: none; }
 
 .card-media {
   height: 220px;
@@ -280,7 +260,6 @@ h2 {
   position: relative;
 }
 
-/* Uncropped Square Logos for All Cards */
 .card-media > img {
   max-height: 155px;
   max-width: 155px;
@@ -292,7 +271,6 @@ h2 {
   transition: transform 0.25s ease;
 }
 
-/* Keep Christmas Wonderland Main Logo Uncropped Above Thumbnails */
 #cw-active-img {
   width: auto !important;
   height: auto !important;
@@ -304,9 +282,7 @@ h2 {
   filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.85)) !important;
 }
 
-.card:hover .card-media > img {
-  transform: scale(1.06);
-}
+.card:hover .card-media > img { transform: scale(1.06); }
 
 .card-body {
   padding: 1.5rem;
@@ -328,30 +304,11 @@ h2 {
   margin-bottom: 0.45rem;
 }
 
-.card h3 {
-  font-size: 1.24rem;
-  font-weight: 800;
-  color: #FFFFFF;
-  margin-bottom: 0.8rem;
-}
+.card h3 { font-size: 1.24rem; font-weight: 800; color: #FFFFFF; margin-bottom: 0.8rem; }
+.spec-line { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.55rem; }
+.spec-line strong { color: var(--text); }
 
-.spec-line {
-  font-size: 0.9rem;
-  color: var(--muted);
-  margin-bottom: 0.55rem;
-}
-
-.spec-line strong {
-  color: var(--text);
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 1rem 0 1.25rem;
-}
-
+.tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1rem 0 1.25rem; }
 .tag {
   font-family: var(--font-mono);
   background: rgba(155, 93, 229, 0.14);
@@ -387,9 +344,6 @@ h2 {
   text-shadow: 0 0 12px rgba(241, 91, 181, 0.75);
 }
 
-/* =========================================================
-   STATS BOXES & FOOTER
-   ========================================================= */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -422,37 +376,10 @@ h2 {
   margin-bottom: 0.8rem;
 }
 
-.stat-box ul {
-  list-style: none;
-  color: var(--text);
-  font-size: 0.94rem;
-}
+.stat-box ul { list-style: none; color: var(--text); font-size: 0.94rem; }
+.stat-box li { padding: 0.4rem 0; border-bottom: 1px solid rgba(30, 41, 59, 0.8); }
+.stat-box li:last-child { border-bottom: none; }
 
-.stat-box li {
-  padding: 0.4rem 0;
-  border-bottom: 1px solid rgba(30, 41, 59, 0.8);
-}
-
-.stat-box li:last-child {
-  border-bottom: none;
-}
-
-.about-text {
-  max-width: 780px;
-  color: var(--muted);
-  font-size: 1.04rem;
-}
-
-footer {
-  padding: 2.5rem 0 3.5rem;
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.disclaimer {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  margin-top: 0.45rem;
-  opacity: 0.75;
-}
+.about-text { max-width: 780px; color: var(--muted); font-size: 1.04rem; }
+footer { padding: 2.5rem 0 3.5rem; text-align: center; color: var(--muted); font-size: 0.9rem; }
+.disclaimer { font-family: var(--font-mono); font-size: 0.78rem; margin-top: 0.45rem; opacity: 0.75; }
