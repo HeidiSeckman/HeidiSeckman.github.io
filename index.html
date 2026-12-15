@@ -187,12 +187,18 @@
   <div class="card-media"><img src="logo-barbie-big-city.png" alt="Barbie Big City Fabric Mod"></div>
   <div class="card-body">
     <div class="status-tag">Shipped • 2026 &bull; Minecraft Fabric (Java 21)</div>
-    <h3>Barbie Big City &mdash; Procedural Coastal Metropolis</h3>
-    <p class="spec-line"><strong>Problem:</strong> Vanilla biome and structure generation lacks zoned urban districts, connected road networks, and custom coastal resort architecture.</p>
-    <p class="spec-line"><strong>Solution:</strong> Engineered data-driven coastal biomes, custom palm tree placers, Jigsaw-connected gated mansion communities and shopping malls, and drivable vehicle entities in Fabric.</p>
-    <p class="spec-line"><strong>Verified Metric:</strong> 100% programmatic asset and worldgen pipeline via Fabric Datagen API with zero hardcoded blockstates.</p>
-    <div class="tags"><span class="tag">Java 21</span><span class="tag">Fabric API</span><span class="tag">Jigsaw Worldgen</span><span class="tag">Custom Entities</span></div>
-    <div class="card-links">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px;">
+            <h3 style="margin: 0;">Barbie Big City &mdash; Procedural Coastal Metropolis</h3>
+            <button type="button"
+              onclick="const card = this.closest('.card'); const isDay = card.dataset.mode === 'day'; card.dataset.mode = isDay ? 'night' : 'day'; card.style.background = isDay ? '' : 'linear-gradient(135deg, #fff0f6 0%, #ffe3ec 100%)'; card.style.color = isDay ? '' : '#2b101d'; this.textContent = isDay ? '☀️ Malibu Day Mode' : '🌙 Starlit Night Mode'; this.style.background = isDay ? '#ff69b4' : '#1a1025';"
+              style="padding: 6px 14px; border-radius: 999px; border: 1px solid #ff69b4; background: #ff69b4; color: #fff; font-size: 0.8rem; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(255,105,180,0.35);">
+              ☀️ Malibu Day Mode
+            </button>
+          </div>
+          <p class="spec-line"><strong>Problem:</strong> Vanilla biome and structure generation lacks zoned urban districts, connected road networks, custom coastal resort architecture, and player-controlled atmospheric lighting.</p>
+          <p class="spec-line"><strong>Solution:</strong> Engineered data-driven coastal biomes, custom palm tree placers, Jigsaw-connected gated mansion communities and shopping malls, drivable 3D convertible entities, a looping 130 BPM synth soundtrack, and a real-time <strong>Malibu Day / Starlit Night toggle</strong> (<code>GLFW</code> keybind <code>N</code> synced to server tick state via <code>/barbietime</code>) in Fabric.</p>
+          <p class="spec-line"><strong>Verified Metric:</strong> 100% programmatic asset, worldgen, and client-to-server time-state pipeline via Fabric Datagen API with zero hardcoded blockstates.</p>
+          <div class="tags"><span class="tag">Java 21</span><span class="tag">Fabric API</span><span class="tag">Jigsaw Worldgen</span><span class="tag">Custom Entities</span><span class="tag">Keybind &amp; State Sync</span></div>
       <a href="https://www.curseforge.com/minecraft/mc-mods/barbie-big-city/preview" target="_blank" rel="noopener">CurseForge &rarr;</a>
       <a href="https://github.com/HeidiSeckman/barbie-big-city.git" target="_blank" rel="noopener">GitHub &rarr;</a>
     </div>
