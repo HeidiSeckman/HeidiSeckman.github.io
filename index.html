@@ -481,21 +481,73 @@
         </div>
       </div>
     </article>
-      <article class="card" data-category="cpp-systems">
-        <div class="card-media"><img src="logo-terraforge.png" alt="TerraForge World-Gen and Server Engine"></div>
-        <div class="card-body">
-          <div class="status-tag">In Development &bull; Java / C++ Systems</div>
-          <h3>TerraForge &mdash; World-Gen &amp; Server Engine</h3>
-          <p class="spec-line"><strong>Problem:</strong> Custom terrain generation and high-entity servers suffer from chunk-loading spikes and tick lag.</p>
-          <p class="spec-line"><strong>Solution:</strong> Engineered deterministic biome density rules and lightweight server-side chunk profiling tools.</p>
-          <p class="spec-line"><strong>Verified Metric:</strong> Zero-drop 20 TPS target during multi-player chunk generation.</p>
-          <div class="tags"><span class="tag">Java 21</span><span class="tag">World Generation</span><span class="tag">Server TPS</span><span class="tag">NBT Profiling</span></div>
-          <div class="card-links">
-            <a href="https://curseforge.com" target="_blank" rel="noopener">CurseForge &rarr;</a>
-            <a href="https://github.com" target="_blank" rel="noopener">GitHub &rarr;</a>
-          </div>
-        </div>
-      </article>
+<article class="card" data-category="cpp-systems">
+  <div class="card-media"><img src="logo-stranger-things.png" alt="Stranger Things: The Upside Down Logo"></div>
+  <div class="card-body">
+    <div class="status-tag">In Development &bull; Full-World Overhaul &bull; Java 21 / Fabric</div>
+    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+      <h3 style="margin: 0;">Stranger Things: The Upside Down &mdash; Shadow Dimension &amp; Hive Boss Engine</h3>
+      <button type="button" onclick="
+        const card = this.closest('.card');
+        card.style.position = 'relative';
+        card.style.overflow = 'hidden';
+        let fx = card.querySelector('.upside-down-fx');
+        if (fx) {
+          fx.remove();
+          card.style.boxShadow = '';
+          card.style.borderColor = '';
+          this.innerHTML = '🌀 Enter Rift';
+          this.style.background = 'rgba(220, 38, 38, 0.16)';
+        } else {
+          this.innerHTML = '🛑 Close Rift';
+          this.style.background = 'rgba(220, 38, 38, 0.36)';
+          card.style.boxShadow = '0 0 28px rgba(220, 38, 38, 0.35)';
+          card.style.borderColor = '#ef4444';
+          if (!document.getElementById('st-rift-css')) {
+            const st = document.createElement('style');
+            st.id = 'st-rift-css';
+            st.textContent = `
+              @keyframes stAshFloat {
+                0% { transform: translateY(0) translateX(0); opacity: 0; }
+                20% { opacity: 0.9; }
+                80% { opacity: 0.7; }
+                100% { transform: translateY(-280px) translateX(25px); opacity: 0; }
+              }
+              @keyframes stLightning {
+                0%, 88%, 92%, 96%, 100% { opacity: 0; }
+                90%, 94% { opacity: 0.45; }
+              }
+            `;
+            document.head.appendChild(st);
+          }
+          fx = document.createElement('div');
+          fx.className = 'upside-down-fx';
+          fx.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:10;overflow:hidden;';
+          const flash = document.createElement('div');
+          flash.style.cssText = 'position:absolute;inset:0;background:radial-gradient(circle at 70% 15%, rgba(239,68,68,0.65), transparent 65%);animation:stLightning 4.5s infinite;';
+          fx.appendChild(flash);
+          for (let i = 0; i < 36; i++) {
+            const ash = document.createElement('span');
+            const sz = 2 + Math.random() * 4;
+            ash.style.cssText = `position:absolute;bottom:-10px;left:${Math.random()*100}%;width:${sz}px;height:${sz}px;background:rgba(226,232,240,0.85);box-shadow:0 0 6px #ef4444;border-radius:50%;animation:stAshFloat ${3+Math.random()*4}s linear ${Math.random()*3}s infinite;`;
+            fx.appendChild(ash);
+          }
+          card.appendChild(fx);
+        }
+      " style="padding: 6px 14px; border-radius: 999px; border: 1px solid #ef4444; background: rgba(220, 38, 38, 0.16); color: #fecaca; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+        🌀 Enter Rift
+      </button>
+    </div>
+    <p class="spec-line"><strong>Problem:</strong> Vanilla survival worlds lack full-map atmospheric dimension conversion, well-lit subterranean dungeon exploration, and multi-phase boss encounters without chunk-loading lag.</p>
+    <p class="spec-line"><strong>Solution:</strong> Engineered a full-world mirror dimension overhaul featuring custom ambient lightmaps for clear visibility everywhere, glowing crimson rift fissures, red storm lightning, procedural Hawkins Lab &amp; Creel House dungeons, and a multi-phase Demogorgon Hive Boss.</p>
+    <p class="spec-line"><strong>Verified Metric:</strong> Zero-drop 20 TPS target during full-world biome conversion, procedural dungeon generation, and boss AI state transitions.</p>
+    <div class="tags"><span class="tag">Java 21</span><span class="tag">Fabric API</span><span class="tag">Full-World Gen</span><span class="tag">Procedural Dungeons</span><span class="tag">Multi-Phase Boss AI</span><span class="tag">Custom Lighting &amp; Sky</span></div>
+    <div class="card-links">
+      <a href="https://curseforge.com" target="_blank" rel="noopener">CurseForge &rarr;</a>
+      <a href="https://github.com" target="_blank" rel="noopener">GitHub &rarr;</a>
+    </div>
+  </div>
+</article>
       <div class="projects-grid">
         <article class="card" data-category="cpp-systems">
           <div class="card-media"><img src="logo-raid-trainer.png" alt="Raid Mechanics &amp; Cooldown Trainer Emblem" /></div>
