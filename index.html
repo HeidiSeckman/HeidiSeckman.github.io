@@ -491,11 +491,10 @@
         const card = this.closest('.card');
         card.style.position = 'relative';
         card.style.overflow = 'hidden';
-        card.style.transition = 'all 0.5s ease';
-        let fx = card.querySelector('.upside-down-fx');
-        if (fx) {
-          fx.remove();
-          card.style.background = '';
+        let canvas = card.querySelector('.rift-canvas');
+        if (canvas) {
+          cancelAnimationFrame(Number(canvas.dataset.raf));
+          canvas.remove();
           card.style.boxShadow = '';
           card.style.borderColor = '';
           this.innerHTML = '🌀 Enter Rift';
@@ -503,61 +502,105 @@
         } else {
           this.innerHTML = '🛑 Seal Rift';
           this.style.background = 'rgba(220, 38, 38, 0.45)';
-          card.style.background = 'linear-gradient(160deg, #090d16 0%, #171224 55%, #240b14 100%)';
-          card.style.boxShadow = '0 0 36px rgba(239, 68, 68, 0.55), inset 0 0 40px rgba(220, 38, 38, 0.35)';
+          card.style.boxShadow = '0 0 36px rgba(239, 68, 68, 0.6)';
           card.style.borderColor = '#ef4444';
-          if (!document.getElementById('st-rift-css')) {
-            const st = document.createElement('style');
-            st.id = 'st-rift-css';
-            st.textContent = `
-              @keyframes riftTear {
-                0% { transform: translate(-50%, -50%) scaleY(0) scaleX(0.1); opacity: 1; }
-                40% { transform: translate(-50%, -50%) scaleY(1.1) scaleX(1); opacity: 0.95; }
-                100% { transform: translate(-50%, -50%) scaleY(1.3) scaleX(2.4); opacity: 0; }
-              }
-              @keyframes riftPulse {
-                0%, 100% { opacity: 0.35; transform: scale(1); }
-                50% { opacity: 0.75; transform: scale(1.04); }
-              }
-              @keyframes stSporeDrift {
-                0% { transform: translate(0, 0) scale(0.8); opacity: 0; }
-                25% { opacity: 0.95; }
-                75% { opacity: 0.8; }
-                100% { transform: translate(45px, -320px) scale(1.3); opacity: 0; }
-              }
-              @keyframes stBoltFlash {
-                0%, 84%, 88%, 93%, 100% { opacity: 0; }
-                86%, 91% { opacity: 0.9; }
-              }
-            `;
-            document.head.appendChild(st);
-          }
-          fx = document.createElement('div');
-          fx.className = 'upside-down-fx';
-          fx.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:10;overflow:hidden;';
+          canvas = document.createElement('canvas');
+          canvas.className = 'rift-canvas';
+          canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:15;';
+          card.appendChild(canvas);
+          const ctx = canvas.getContext('2d');
+          let w = canvas.width = card.offsetWidth;
+          let h = canvas.height = card.offsetHeight;
+          let t = 0;
+          let flash = 0;
+          const parts = Array.from({length: 75}, (_, i) => ({
+            ang: Math.random() * Math.PI * 2,
+            rad: 15 + Math.random() * 220,
+            spd: 0.025 + Math.random() * 0.045,
+            sz: 1.5 + Math.random() * 3,
+            red: i % 2 === 0
+          }));
+          const drawBolt = (x1, y1, x2, y2, disp) => {
+            if (disp < 4) {
+              ctx.lineTo(x2, y2);
+              return;
+            }
+            const mx = (x1 + x2) / 2 + (Math.random() - 0.5) * disp;
+            const my = (y1 + y2) / 2 + (Math.random() - 0.5) * disp;
+            drawBolt(x1, y1, mx, my, disp / 2);
+            drawBolt(mx, my, x2, y2, disp / 2);
+          };
+          const loop = () => {
+            t += 0.04;
+            ctx.clearRect(0, 0, w, h);
+            const cx = w * 0.5;
+            const cy = h * 0.34;
+            const open = Math.min(1, t * 0.6);
 
-          const tear = document.createElement('div');
-          tear.style.cssText = 'position:absolute;top:50%;left:50%;width:140px;height:420px;background:radial-gradient(ellipse at center, #ffffff 0%, #ef4444 35%, rgba(153,27,27,0) 75%);filter:blur(6px);animation:riftTear 0.85s cubic-bezier(0.16,1,0.3,1) forwards;';
-          fx.appendChild(tear);
+            if (Math.random() < 0.055) flash = 0.42;
+            if (flash > 0) {
+              ctx.fillStyle = `rgba(239, 68, 68, ${flash})`;
+              ctx.fillRect(0, 0, w, h);
+              flash *= 0.85;
+            }
 
-          const aura = document.createElement('div');
-          aura.style.cssText = 'position:absolute;inset:0;background:radial-gradient(circle at 50% 0%, rgba(239,68,68,0.28), transparent 60%), radial-gradient(circle at 50% 100%, rgba(220,38,38,0.32), transparent 60%);animation:riftPulse 3s ease-in-out infinite;';
-          fx.appendChild(aura);
+            ctx.save();
+            ctx.translate(cx, cy);
+            for (let r = 5; r >= 1; r--) {
+              ctx.save();
+              ctx.rotate(t * (r % 2 === 0 ? 1.4 : -1.8) + r);
+              ctx.scale(1, 0.72);
+              const rad = r * 24 * open;
+              const grad = ctx.createRadialGradient(0, 0, rad * 0.1, 0, 0, rad);
+              grad.addColorStop(0, 'rgba(10, 5, 12, 0.92)');
+              grad.addColorStop(0.55, 'rgba(185, 28, 28, 0.55)');
+              grad.addColorStop(0.85, 'rgba(248, 113, 113, 0.85)');
+              grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+              ctx.fillStyle = grad;
+              ctx.beginPath();
+              ctx.arc(0, 0, rad, 0, Math.PI * 2);
+              ctx.fill();
 
-          const bolt = document.createElementNS('http://w3.org', 'svg');
-          bolt.setAttribute('viewBox', '0 0 200 200');
-          bolt.style.cssText = 'position:absolute;top:0;right:8%;width:160px;height:160px;filter:drop-shadow(0 0 8px #ef4444);animation:stBoltFlash 3.6s infinite;';
-          bolt.innerHTML = '<polyline points=&quot;110,0 85,55 115,62 75,130 102,135 60,195&quot; fill=&quot;none&quot; stroke=&quot;#fca5a5&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/>';
-          fx.appendChild(bolt);
+              ctx.strokeStyle = r % 2 === 0 ? 'rgba(254, 202, 202, 0.85)' : 'rgba(239, 68, 68, 0.75)';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.arc(0, 0, rad * 0.82, 0, Math.PI * 1.35);
+              ctx.stroke();
+              ctx.restore();
+            }
+            ctx.restore();
 
-          for (let i = 0; i < 42; i++) {
-            const spore = document.createElement('span');
-            const sz = 2 + Math.random() * 4.5;
-            const isRed = i % 3 === 0;
-            spore.style.cssText = `position:absolute;bottom:-12px;left:${Math.random()*100}%;width:${sz}px;height:${sz}px;background:${isRed ? '#f87171' : '#cbd5e1'};box-shadow:0 0 8px ${isRed ? '#ef4444' : '#94a3b8'};border-radius:50%;animation:stSporeDrift ${2.8+Math.random()*3.5}s ease-in-out ${Math.random()*2.5}s infinite;`;
-            fx.appendChild(spore);
-          }
-          card.appendChild(fx);
+            parts.forEach(p => {
+              p.ang += p.spd;
+              const wobble = Math.sin(t * 2 + p.ang) * 10;
+              const px = cx + Math.cos(p.ang) * (p.rad * open + wobble);
+              const py = cy + Math.sin(p.ang) * (p.rad * 0.75 * open + wobble);
+              ctx.fillStyle = p.red ? 'rgba(248, 113, 113, 0.9)' : 'rgba(226, 232, 240, 0.85)';
+              ctx.shadowColor = '#ef4444';
+              ctx.shadowBlur = 8;
+              ctx.beginPath();
+              ctx.arc(px, py, p.sz, 0, Math.PI * 2);
+              ctx.fill();
+            });
+            ctx.shadowBlur = 0;
+
+            if (Math.random() < 0.18) {
+              const ang = Math.random() * Math.PI * 2;
+              const len = 110 + Math.random() * 140;
+              ctx.strokeStyle = '#fecaca';
+              ctx.shadowColor = '#ef4444';
+              ctx.shadowBlur = 14;
+              ctx.lineWidth = 2.2;
+              ctx.beginPath();
+              ctx.moveTo(cx, cy);
+              drawBolt(cx, cy, cx + Math.cos(ang) * len, cy + Math.sin(ang) * len, 48);
+              ctx.stroke();
+              ctx.shadowBlur = 0;
+            }
+
+            canvas.dataset.raf = requestAnimationFrame(loop);
+          };
+          canvas.dataset.raf = requestAnimationFrame(loop);
         }
       " style="padding: 6px 14px; border-radius: 999px; border: 1px solid #ef4444; background: rgba(220, 38, 38, 0.16); color: #fecaca; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
         🌀 Enter Rift
