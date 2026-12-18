@@ -273,72 +273,74 @@
         </div>
         <div class="card-body" style="position: relative; z-index: 2; padding-top: 16px;">
           <div class="card-meta">Featured Build &bull; Minecraft Fabric (Java 21)</div>
-    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
-      <h3 style="margin: 0;">RUN &mdash; Psychological Found-Footage Horror Mod</h3>
-      <button type="button" onclick="
-        const card = this.closest('.card');
-        card.style.position = 'relative';
-        card.style.overflow = 'hidden';
-        let fx = card.querySelector('.run-horror-fx');
-        if (fx) {
-          fx.remove();
-          card.style.animation = '';
-          this.innerHTML = '👁️ Panic Mode';
-          this.style.background = 'rgba(220, 38, 38, 0.15)';
-        } else {
-          this.innerHTML = '🛑 Calm Down';
-          this.style.background = 'rgba(220, 38, 38, 0.35)';
-          if (!document.getElementById('run-horror-css')) {
-            const st = document.createElement('style');
-            st.id = 'run-horror-css';
-            st.textContent = `
-              @keyframes runShake {
-                0%, 100% { transform: translate(0, 0) rotate(0deg); }
-                15% { transform: translate(-3px, 2px) rotate(-0.4deg); }
-                30% { transform: translate(3px, -2px) rotate(0.4deg); }
-                45% { transform: translate(-2px, -2px) rotate(-0.3deg); }
-                60% { transform: translate(2px, 3px) rotate(0.3deg); }
-                75% { transform: translate(-3px, -1px) rotate(-0.2deg); }
-                90% { transform: translate(2px, 1px) rotate(0.2deg); }
-              }
-              @keyframes bloodDrip {
-                0% { height: 0px; opacity: 0.95; }
-                70% { height: 260px; opacity: 0.9; }
-                100% { height: 340px; opacity: 0; }
-              }
-            `;
-            document.head.appendChild(st);
-          }
-          card.style.animation = 'runShake 0.22s infinite';
-          fx = document.createElement('div');
-          fx.className = 'run-horror-fx';
-          fx.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:10;overflow:hidden;box-shadow:inset 0 0 60px rgba(185,28,28,0.55);';
-          for (let i = 0; i < 28; i++) {
-            const drip = document.createElement('div');
-            const w = 4 + Math.random() * 7;
-            drip.style.cssText = `position:absolute;top:0;left:${Math.random()*98}%;width:${w}px;border-radius:0 0 ${w}px ${w}px;background:linear-gradient(to bottom,#450a0a,#991b1b,#dc2626);animation:bloodDrip ${2.8+Math.random()*3.2}s ease-in -${Math.random()*4}s infinite;`;
-            fx.appendChild(drip);
-          }
-          card.appendChild(fx);
+<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+  <h3 style="margin: 0;">RUN &mdash; Psychological Found-Footage Horror Mod</h3>
+  <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+    <button type="button" onclick="
+      const card = this.closest('.card');
+      card.style.position = 'relative';
+      card.style.overflow = 'hidden';
+      let fx = card.querySelector('.run-horror-fx');
+      if (fx) {
+        fx.remove();
+        card.style.animation = '';
+        this.innerHTML = '👁️ Panic Mode';
+        this.style.background = 'rgba(220, 38, 38, 0.15)';
+      } else {
+        this.innerHTML = '🛑 Calm Down';
+        this.style.background = 'rgba(220, 38, 38, 0.35)';
+        if (!document.getElementById('run-horror-css')) {
+          const st = document.createElement('style');
+          st.id = 'run-horror-css';
+          st.textContent = `
+            @keyframes runShake {
+              0%, 100% { transform: translate(0, 0) rotate(0deg); }
+              15% { transform: translate(-3px, 2px) rotate(-0.4deg); }
+              30% { transform: translate(3px, -2px) rotate(0.4deg); }
+              45% { transform: translate(-2px, -2px) rotate(-0.3deg); }
+              60% { transform: translate(2px, 3px) rotate(0.3deg); }
+              75% { transform: translate(-3px, -1px) rotate(-0.2deg); }
+              90% { transform: translate(2px, 1px) rotate(0.2deg); }
+            }
+            @keyframes bloodDrip {
+              0% { height: 0px; opacity: 0.95; }
+              70% { height: 260px; opacity: 0.9; }
+              100% { height: 340px; opacity: 0; }
+            }
+          `;
+          document.head.appendChild(st);
         }
-      " style="padding: 6px 14px; border-radius: 999px; border: 1px solid #ef4444; background: rgba(220, 38, 38, 0.15); color: #fca5a5; cursor: pointer; font-size: 0.85rem; font-weight: 600; white-space: nowrap;">
-        👁️ Panic Mode
-      </button>
-    </div>
+        card.style.animation = 'runShake 0.22s infinite';
+        fx = document.createElement('div');
+        fx.className = 'run-horror-fx';
+        fx.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:10;overflow:hidden;';
+        for (let i = 0; i < 28; i++) {
+          const drip = document.createElement('div');
+          const w = 4 + Math.random() * 7;
+          drip.style.cssText = `position:absolute;top:0;left:${Math.random()*98}%;width:${w}px;background:linear-gradient(180deg, rgba(153,27,27,0.95), rgba(220,38,38,0.85));border-radius:0 0 999px 999px;animation:bloodDrip ${1.4+Math.random()*1.8}s ease-in ${Math.random()*1.2}s infinite;`;
+          fx.appendChild(drip);
+        }
+        card.appendChild(fx);
+      }
+    " style="padding: 6px 14px; border-radius: 999px; border: 1px solid #ef4444; background: rgba(220, 38, 38, 0.15); color: #fecaca; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+      👁️ Panic Mode
+    </button>
+    <a href="https://www.curseforge.com/minecraft/mc-mods/run-psychological-horror" target="_blank" rel="noopener noreferrer"
+       style="padding: 6px 14px; border-radius: 999px; border: 1px solid #dc2626; background: rgba(220, 38, 38, 0.16); color: #fecaca; text-decoration: none; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+      📼 View CurseForge
+    </a>
+  </div>
+</div>
+<p><strong>Problem:</strong> Vanilla survival nights lack psychological tension, dynamic stalker pacing, and atmospheric dread.</p>
+<p><strong>Solution:</strong> Built a pure-code horror overhaul with dot-product gaze detection, procedural VHS/static distortion, and multi-phase stalker AI.</p>
+<div class="tags">
+  <span class="tag">Java 21</span>
+  <span class="tag">Fabric API</span>
+  <span class="tag">Procedural 3D Rendering</span>
+  <span class="tag">Custom Mixins</span>
+  <span class="tag">Stalker AI</span>
+</div>
 
-          <p><strong>Problem:</strong> Vanilla survival nights lack psychological tension, dynamic lighting tools, and reactive stalker AI.</p>
-          <p><strong>Solution:</strong> Built a pure-code horror overhaul with dot-product gaze detection (<code>dot &gt; 0.88</code>), a 7.5-block procedural 3D wire-mesh stalker with spider-crawl animation, a flickering dynamic <code>LightBlock</code> lantern flashlight, custom Mixin atmosphere (<code>MoonMixin</code>, <code>FogMixin</code>, <code>CameraMixin</code>), procedural audio, and a synced VHS paranoia HUD.</p>
-          <div class="tags">
-            <span class="tag">Java 21</span>
-            <span class="tag">Fabric API</span>
-            <span class="tag">Procedural 3D Rendering</span>
-            <span class="tag">Custom Mixins</span>
-            <span class="tag">Stalker AI</span>
-          </div>
-          <div class="card-links" style="margin-top: 12px;">
-            <a href="https://www.curseforge.com/minecraft/mc-mods/run-psychological-horror" target="_blank" rel="noopener">CurseForge</a>
-            <a href="https://github.com/HeidiSeckman/RUN-Minecraft-Mod.git" target="_blank" rel="noopener">GitHub</a>
-          </div>
         </div>
       </article>
       <article class="card" style="margin-bottom: 40px; height: auto !important;">
