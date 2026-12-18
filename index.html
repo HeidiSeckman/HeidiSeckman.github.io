@@ -337,8 +337,6 @@
     </div>
   </div>
 </article>
-div>
-</article>
 <article class="card" style="margin-bottom: 40px; height: auto !important;">
   <div class="card-media" style="height: auto !important; max-height: none !important; overflow: visible !important; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 20px; background: #0b1120;">
     <img src="logo-wonderland-mc.png" alt="Christmas Wonderland Logo" style="height: 110px; width: auto; object-fit: contain;">
@@ -623,6 +621,15 @@ div>
             const w = canvas.width = card.offsetWidth;
             const h = canvas.height = card.offsetHeight;
             let t = 0;
+            const pumpkins = [
+              { x: 46, y: h - 38, sz: 54, ph: 0 },
+              { x: 96, y: h - 30, sz: 42, ph: 1.2 },
+              { x: 44, y: h - 84, sz: 36, ph: 2.4 },
+              { x: w - 46, y: h - 38, sz: 56, ph: 0.7 },
+              { x: w - 98, y: h - 30, sz: 40, ph: 1.9 },
+              { x: w - 44, y: h - 86, sz: 38, ph: 3.1 },
+              { x: w * 0.5, y: h - 32, sz: 46, ph: 1.5 }
+            ];
             const embers = Array.from({length: 85}, () => ({
               x: Math.random() * w,
               y: h + Math.random() * 80,
@@ -631,7 +638,7 @@ div>
               sz: 2 + Math.random() * 4.5,
               phase: Math.random() * Math.PI * 2
             }));
-            const leaves = Array.from({length: 22}, () => ({
+            const leaves = Array.from({length: 20}, () => ({
               x: Math.random() * w,
               y: Math.random() * h,
               vy: 1 + Math.random() * 1.6,
@@ -650,6 +657,7 @@ div>
               fireGlow.addColorStop(1, 'rgba(154, 52, 18, 0)');
               ctx.fillStyle = fireGlow;
               ctx.fillRect(0, 0, w, h);
+
               embers.forEach(e => {
                 e.y += e.vy;
                 e.x += e.vx + Math.sin(t * 2 + e.phase) * 0.6;
@@ -663,6 +671,7 @@ div>
                 ctx.fill();
               });
               ctx.shadowBlur = 0;
+
               leaves.forEach(l => {
                 l.x += l.vx;
                 l.y += l.vy;
@@ -678,6 +687,24 @@ div>
                 ctx.fill();
                 ctx.restore();
               });
+
+              const popScale = Math.min(1, t * 2.5);
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              pumpkins.forEach(p => {
+                const pFlicker = 18 + 14 * Math.sin(t * 8 + p.ph);
+                const pulse = popScale * (0.96 + 0.05 * Math.sin(t * 5 + p.ph));
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.scale(pulse, pulse);
+                ctx.shadowColor = '#fb923c';
+                ctx.shadowBlur = pFlicker;
+                ctx.font = `${p.sz}px serif`;
+                ctx.fillText('🎃', 0, 0);
+                ctx.restore();
+              });
+              ctx.shadowBlur = 0;
+
               canvas.dataset.raf = requestAnimationFrame(loop);
             };
             canvas.dataset.raf = requestAnimationFrame(loop);
