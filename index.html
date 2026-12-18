@@ -161,8 +161,8 @@
   <h3 style="margin: 0;">Barbie Big City &mdash; Coastal Metropolis Overhaul</h3>
   <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
     <button type="button"
-      onclick="...KEEP YOUR EXISTING ONCLICK CODE..."
-      style="...KEEP YOUR EXISTING BUTTON STYLE...">
+      onclick="const card = this.closest('.card'); const isDay = card.dataset.malibuDay === 'true'; if (isDay) { card.style.background = ''; card.style.boxShadow = ''; card.style.borderColor = ''; this.innerHTML = '☀️ Malibu Day Mode'; card.dataset.malibuDay = 'false'; } else { card.style.background = 'linear-gradient(135deg, rgba(244,114,182,0.22), rgba(251,191,36,0.18))'; card.style.boxShadow = '0 0 28px rgba(244,114,182,0.35)'; card.style.borderColor = '#f472b6'; this.innerHTML = '🌙 Night Mode'; card.dataset.malibuDay = 'true'; }"
+      style="padding: 6px 14px; border-radius: 999px; border: 1px solid #fbbf24; background: rgba(251, 191, 36, 0.16); color: #fef08a; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
       ☀️ Malibu Day Mode
     </button>
     <a href="https://www.curseforge.com/minecraft/mc-mods/barbie-big-city" target="_blank" rel="noopener noreferrer"
