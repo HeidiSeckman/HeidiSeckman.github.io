@@ -491,31 +491,43 @@
         const card = this.closest('.card');
         card.style.position = 'relative';
         card.style.overflow = 'hidden';
+        card.style.transition = 'all 0.5s ease';
         let fx = card.querySelector('.upside-down-fx');
         if (fx) {
           fx.remove();
+          card.style.background = '';
           card.style.boxShadow = '';
           card.style.borderColor = '';
           this.innerHTML = '🌀 Enter Rift';
           this.style.background = 'rgba(220, 38, 38, 0.16)';
         } else {
-          this.innerHTML = '🛑 Close Rift';
-          this.style.background = 'rgba(220, 38, 38, 0.36)';
-          card.style.boxShadow = '0 0 28px rgba(220, 38, 38, 0.35)';
+          this.innerHTML = '🛑 Seal Rift';
+          this.style.background = 'rgba(220, 38, 38, 0.45)';
+          card.style.background = 'linear-gradient(160deg, #090d16 0%, #171224 55%, #240b14 100%)';
+          card.style.boxShadow = '0 0 36px rgba(239, 68, 68, 0.55), inset 0 0 40px rgba(220, 38, 38, 0.35)';
           card.style.borderColor = '#ef4444';
           if (!document.getElementById('st-rift-css')) {
             const st = document.createElement('style');
             st.id = 'st-rift-css';
             st.textContent = `
-              @keyframes stAshFloat {
-                0% { transform: translateY(0) translateX(0); opacity: 0; }
-                20% { opacity: 0.9; }
-                80% { opacity: 0.7; }
-                100% { transform: translateY(-280px) translateX(25px); opacity: 0; }
+              @keyframes riftTear {
+                0% { transform: translate(-50%, -50%) scaleY(0) scaleX(0.1); opacity: 1; }
+                40% { transform: translate(-50%, -50%) scaleY(1.1) scaleX(1); opacity: 0.95; }
+                100% { transform: translate(-50%, -50%) scaleY(1.3) scaleX(2.4); opacity: 0; }
               }
-              @keyframes stLightning {
-                0%, 88%, 92%, 96%, 100% { opacity: 0; }
-                90%, 94% { opacity: 0.45; }
+              @keyframes riftPulse {
+                0%, 100% { opacity: 0.35; transform: scale(1); }
+                50% { opacity: 0.75; transform: scale(1.04); }
+              }
+              @keyframes stSporeDrift {
+                0% { transform: translate(0, 0) scale(0.8); opacity: 0; }
+                25% { opacity: 0.95; }
+                75% { opacity: 0.8; }
+                100% { transform: translate(45px, -320px) scale(1.3); opacity: 0; }
+              }
+              @keyframes stBoltFlash {
+                0%, 84%, 88%, 93%, 100% { opacity: 0; }
+                86%, 91% { opacity: 0.9; }
               }
             `;
             document.head.appendChild(st);
@@ -523,14 +535,27 @@
           fx = document.createElement('div');
           fx.className = 'upside-down-fx';
           fx.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:10;overflow:hidden;';
-          const flash = document.createElement('div');
-          flash.style.cssText = 'position:absolute;inset:0;background:radial-gradient(circle at 70% 15%, rgba(239,68,68,0.65), transparent 65%);animation:stLightning 4.5s infinite;';
-          fx.appendChild(flash);
-          for (let i = 0; i < 36; i++) {
-            const ash = document.createElement('span');
-            const sz = 2 + Math.random() * 4;
-            ash.style.cssText = `position:absolute;bottom:-10px;left:${Math.random()*100}%;width:${sz}px;height:${sz}px;background:rgba(226,232,240,0.85);box-shadow:0 0 6px #ef4444;border-radius:50%;animation:stAshFloat ${3+Math.random()*4}s linear ${Math.random()*3}s infinite;`;
-            fx.appendChild(ash);
+
+          const tear = document.createElement('div');
+          tear.style.cssText = 'position:absolute;top:50%;left:50%;width:140px;height:420px;background:radial-gradient(ellipse at center, #ffffff 0%, #ef4444 35%, rgba(153,27,27,0) 75%);filter:blur(6px);animation:riftTear 0.85s cubic-bezier(0.16,1,0.3,1) forwards;';
+          fx.appendChild(tear);
+
+          const aura = document.createElement('div');
+          aura.style.cssText = 'position:absolute;inset:0;background:radial-gradient(circle at 50% 0%, rgba(239,68,68,0.28), transparent 60%), radial-gradient(circle at 50% 100%, rgba(220,38,38,0.32), transparent 60%);animation:riftPulse 3s ease-in-out infinite;';
+          fx.appendChild(aura);
+
+          const bolt = document.createElementNS('http://w3.org', 'svg');
+          bolt.setAttribute('viewBox', '0 0 200 200');
+          bolt.style.cssText = 'position:absolute;top:0;right:8%;width:160px;height:160px;filter:drop-shadow(0 0 8px #ef4444);animation:stBoltFlash 3.6s infinite;';
+          bolt.innerHTML = '<polyline points=&quot;110,0 85,55 115,62 75,130 102,135 60,195&quot; fill=&quot;none&quot; stroke=&quot;#fca5a5&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/>';
+          fx.appendChild(bolt);
+
+          for (let i = 0; i < 42; i++) {
+            const spore = document.createElement('span');
+            const sz = 2 + Math.random() * 4.5;
+            const isRed = i % 3 === 0;
+            spore.style.cssText = `position:absolute;bottom:-12px;left:${Math.random()*100}%;width:${sz}px;height:${sz}px;background:${isRed ? '#f87171' : '#cbd5e1'};box-shadow:0 0 8px ${isRed ? '#ef4444' : '#94a3b8'};border-radius:50%;animation:stSporeDrift ${2.8+Math.random()*3.5}s ease-in-out ${Math.random()*2.5}s infinite;`;
+            fx.appendChild(spore);
           }
           card.appendChild(fx);
         }
