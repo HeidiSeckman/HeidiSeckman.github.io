@@ -1,19 +1,16 @@
 @import url('https://googleapis.com');
 
 :root {
-  --bg: #0D0F1C;
-  --surface: #171B2E;
-  --card-bg: #1E233B;
-  --emerald: #38F2AF;
-  --cyan: #4CC9F0;
-  --purple: #C77DFF;
-  --pink: #FF70A6;
-  --gold: #FFD166;
-  --text: #F8FAFC;
-  --muted: #CBD5E1;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-  --font-pixel: 'Silkscreen', ui-monospace, monospace;
-  --font-title: 'Press Start 2P', monospace;
+  --bg: #040407;
+  --surface: #090a0f;
+  --pink: #ff2a85;
+  --cyan: #00f0ff;
+  --text: #f8fafc;
+  --muted: #a1a1aa;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-title: 'Orbitron', sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -22,388 +19,58 @@ html { scroll-behavior: smooth; }
 body {
   background-color: var(--bg);
   background-image:
-    radial-gradient(2px 2px at 40px 60px, #FFFFFF, transparent),
-    radial-gradient(2px 2px at 160px 140px, #C77DFF, transparent),
-    radial-gradient(2px 2px at 280px 90px, #4CC9F0, transparent),
-    radial-gradient(2px 2px at 410px 210px, #FF70A6, transparent),
-    radial-gradient(circle at 50% 0%, rgba(199, 125, 255, 0.22) 0%, transparent 55%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 2px, transparent 2px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 2px, transparent 2px);
-  background-size: 480px 320px, 480px 320px, 480px 320px, 480px 320px, 100% 100%, 32px 32px, 32px 32px;
+    radial-gradient(circle at 15% 10%, rgba(255, 42, 133, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 85% 20%, rgba(0, 240, 255, 0.12) 0%, transparent 45%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
   color: var(--text);
   font-family: var(--font-sans);
   line-height: 1.65;
-  padding: 0 1.25rem;
+  padding: 0 1.5rem;
   overflow-x: hidden;
   min-height: 100vh;
 }
 
-#arcane-bg { display: none !important; }
+#arcane-bg, body::before, body::after { display: none !important; }
+.container { max-width: 1120px; margin: 0 auto; position: relative; z-index: 1; }
 
-/* Blocky Voxel Horizon */
-body::before {
-  content: "";
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 28px;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    repeating-linear-gradient(90deg, #9D4EDD 0 32px, #7B2CBF 32px 64px, #C77DFF 64px 96px);
-  border-top: 4px solid #E0AAFF;
-  box-shadow: 0 -6px 24px rgba(199, 125, 255, 0.4);
-}
-
-/* Floating Minecraft Enchantment Table Runes */
-body::after {
-  content: "ᔑ   ʖ   ᓵ   ↸   ᒷ   ⎓   ⊣   ⍑   ╎   ⋮";
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: -10%;
-  z-index: -1;
-  pointer-events: none;
-  text-align: center;
-  font-family: var(--font-pixel);
-  font-size: 1.6rem;
-  letter-spacing: 5vw;
-  color: rgba(199, 125, 255, 0.32);
-  text-shadow:
-    10vw -30vh 0 rgba(255, 112, 166, 0.28),
-    -14vw -60vh 0 rgba(56, 242, 175, 0.28);
-  animation: riseRunes 22s linear infinite;
-}
-
-@keyframes riseRunes {
-  0% { transform: translateY(0); opacity: 0.2; }
-  50% { opacity: 0.7; }
-  100% { transform: translateY(-110vh); opacity: 0.15; }
-}
-
-.container { max-width: 1140px; margin: 0 auto; position: relative; z-index: 1; }
-
-/* Minecraft GUI Top Bar */
 header {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 1rem 1.35rem; margin-top: 1.25rem;
-  background: #232842;
-  border: 3px solid #090B14;
-  box-shadow:
-    inset 3px 3px 0 rgba(255, 255, 255, 0.18),
-    inset -3px -3px 0 rgba(0, 0, 0, 0.55),
-    0 8px 24px rgba(0, 0, 0, 0.6);
-  border-radius: 0;
+  padding: 0.9rem 1.4rem; margin-top: 1.25rem;
+  background: rgba(8, 9, 14, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 42, 133, 0.35);
+  box-shadow: 0 0 28px rgba(255, 42, 133, 0.14);
+  border-radius: 14px;
   flex-wrap: wrap; gap: 1rem;
 }
 
 .brand {
   display: flex; align-items: center; gap: 0.85rem;
-  font-family: var(--font-pixel); font-weight: 700; font-size: 1.15rem;
-  letter-spacing: 0.5px; text-transform: uppercase;
-  color: #FFFFFF;
-  text-shadow: 2px 2px 0 #5A189A;
+  font-family: var(--font-title); font-weight: 800; font-size: 1.05rem;
+  letter-spacing: 1px; text-transform: uppercase; color: #ffffff;
+  text-shadow: 0 0 12px rgba(255, 42, 133, 0.65);
 }
 
 .brand-logo {
-  width: 42px; height: 42px; border-radius: 0;
-  border: 2px solid #FFFFFF;
-  box-shadow: 3px 3px 0 #090B14;
+  width: 40px; height: 40px; border-radius: 10px;
+  border: 1.5px solid var(--cyan);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.45);
   object-fit: cover;
 }
 
 nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-
 nav a {
-  color: var(--text); text-decoration: none;
-  padding: 0.5rem 0.9rem; border-radius: 0;
-  background: #2D3354;
-  font-family: var(--font-pixel); font-size: 0.82rem; font-weight: 700;
-  text-transform: uppercase;
-  border: 2px solid #090B14;
-  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.2), inset -2px -2px 0 rgba(0, 0, 0, 0.45);
-  transition: all 0.12s ease;
+  color: var(--muted); text-decoration: none;
+  padding: 0.48rem 0.95rem; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+  text-transform: uppercase; border: 1px solid var(--border-subtle);
+  transition: all 0.2s ease;
 }
-
 nav a:hover {
-  background: #7B2CBF;
-  color: #FFFFFF;
-  box-shadow: inset 2px 2px 0 #E0AAFF, inset -2px -2px 0 #3C096C;
+  background: rgba(255, 42, 133, 0.16);
+  border-color: var(--pink); color: #ffffff;
+  box-shadow: 0 0 16px rgba(255, 42, 133, 0.4);
 }
-
-.hero { padding: 4rem 0 3.25rem; border-bottom: 3px dashed rgba(199, 125, 255, 0.35); }
-
-.badge {
-  display: inline-block;
-  font-family: var(--font-pixel);
-  background: #3C096C;
-  border: 2px solid #090B14;
-  box-shadow: inset 2px 2px 0 #C77DFF, inset -2px -2px 0 #10002B;
-  color: #FFD6FF;
-  font-size: 0.8rem; font-weight: 700;
-  text-transform: uppercase;
-  padding: 0.45rem 0.95rem; border-radius: 0; margin-bottom: 1.35rem;
-}
-
-.hero h1 {
-  font-family: var(--font-title);
-  font-size: clamp(1.45rem, 3vw, 2.25rem);
-  line-height: 1.45;
-  margin-bottom: 1.25rem; color: #FFFFFF;
-  text-shadow: 3px 3px 0 #240046;
-}
-
-.hero h1 span {
-  color: var(--emerald);
-  text-shadow: 3px 3px 0 #064E3B;
-}
-
-.hero p { max-width: 720px; color: var(--muted); font-size: 1.05rem; margin-bottom: 2rem; }
-.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
-
-/* Authentic 3D Minecraft Menu Buttons */
-.btn {
-  display: inline-block; padding: 0.85rem 1.5rem; border-radius: 0;
-  font-family: var(--font-pixel); font-weight: 700; text-transform: uppercase;
-  text-decoration: none; font-size: 0.88rem;
-  border: 3px solid #090B14;
-  transition: transform 0.1s ease;
-}
-
-.btn-primary {
-  background: #9D4EDD;
-  color: #FFFFFF;
-  text-shadow: 2px 2px 0 #240046;
-  box-shadow: inset 3px 3px 0 #E0AAFF, inset -3px -3px 0 #5A189A, 4px 4px 0 #090B14;
-}
-.btn-primary:hover {
-  background: #FF70A6;
-  box-shadow: inset 3px 3px 0 #FFC2D1, inset -3px -3px 0 #A4133C, 4px 4px 0 #090B14;
-  transform: translate(-2px, -2px);
-}
-
-.btn-secondary {
-  background: #2D3354;
-  color: #FFFFFF;
-  text-shadow: 2px 2px 0 #090B14;
-  box-shadow: inset 3px 3px 0 rgba(255, 255, 255, 0.25), inset -3px -3px 0 rgba(0, 0, 0, 0.55), 4px 4px 0 #090B14;
-}
-.btn-secondary:hover {
-  background: #0D9488;
-  box-shadow: inset 3px 3px 0 #5EEAD4, inset -3px -3px 0 #115E59, 4px 4px 0 #090B14;
-  transform: translate(-2px, -2px);
-}
-section { padding: 3.5rem 0; border-bottom: 3px dashed rgba(199, 125, 255, 0.28); }
-.section-header {
-  display: flex; justify-content: space-between; align-items: center;
-  flex-wrap: wrap; gap: 1rem; margin-bottom: 2.25rem;
-}
-
-h2 {
-  font-family: var(--font-title);
-  font-size: clamp(1.05rem, 2vw, 1.35rem);
-  line-height: 1.4;
-  color: #FFFFFF;
-  text-transform: uppercase;
-  text-shadow: 3px 3px 0 #3C096C;
-}
-
-.filters { display: flex; gap: 0.55rem; flex-wrap: wrap; }
-.filter-btn {
-  background: #232842; color: var(--muted);
-  border: 2px solid #090B14;
-  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.16), inset -2px -2px 0 rgba(0, 0, 0, 0.5);
-  padding: 0.55rem 0.95rem;
-  border-radius: 0; cursor: pointer;
-  font-family: var(--font-pixel); font-weight: 700; font-size: 0.8rem;
-  text-transform: uppercase;
-}
-.filter-btn:hover { color: #FFFFFF; background: #343B61; }
-.filter-btn.active {
-  background: #9D4EDD;
-  color: #FFFFFF;
-  text-shadow: 1px 1px 0 #240046;
-  box-shadow: inset 2px 2px 0 #E0AAFF, inset -2px -2px 0 #5A189A;
-}
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.75rem;
-  align-items: stretch;
-}
-
-/* 3D Minecraft Inventory Panel Cards */
-.card {
-  position: relative;
-  background: #1C2038;
-  border: 3px solid #090B14;
-  border-radius: 0;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow:
-    inset 3px 3px 0 rgba(255, 255, 255, 0.14),
-    inset -3px -3px 0 rgba(0, 0, 0, 0.55),
-    6px 6px 0 rgba(9, 11, 20, 0.85);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border: 1px solid rgba(199, 125, 255, 0.22);
-  pointer-events: none;
-  z-index: 2;
-}
-
-.card:hover {
-  transform: translate(-3px, -3px);
-  box-shadow:
-    inset 3px 3px 0 #C77DFF,
-    inset -3px -3px 0 #5A189A,
-    9px 9px 0 #38F2AF;
-}
-
-.card.hidden { display: none; }
-
-/* Recessed Item Frame for Project Logos */
-.card-media {
-  height: 215px;
-  background: #111424;
-  border-bottom: 3px solid #090B14;
-  box-shadow: inset 4px 4px 0 rgba(0, 0, 0, 0.65), inset -3px -3px 0 rgba(255, 255, 255, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-  position: relative;
-}
-
-.card-media > img {
-  max-height: 165px;
-  max-width: 165px;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  border-radius: 0;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.85));
-  transition: transform 0.2s ease;
-}
-
-#cw-active-img {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-height: none !important;
-  max-width: none !important;
-  object-fit: cover !important;
-  margin: 0 !important;
-  border-radius: 0 !important;
-  z-index: 0 !important;
-}
-
-#cw-active-img + div { z-index: 2 !important; }
-.card:hover .card-media > img { transform: scale(1.06); }
-
-.card-body {
-  padding: 1.45rem;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  position: relative;
-  z-index: 1;
-}
-
-.status-tag {
-  font-family: var(--font-pixel);
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--emerald);
-  text-shadow: 1px 1px 0 #064E3B;
-  margin-bottom: 0.5rem;
-}
-
-.card h3 {
-  font-family: var(--font-pixel);
-  font-size: 1.12rem;
-  font-weight: 700;
-  color: #FFFFFF;
-  margin-bottom: 0.85rem;
-  text-shadow: 2px 2px 0 #090B14;
-}
-
-.spec-line { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.55rem; }
-.spec-line strong { color: var(--text); }
-
-.tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1rem 0 1.25rem; }
-.tag {
-  font-family: var(--font-pixel);
-  background: #2B194D;
-  color: #F3E8FF;
-  border: 2px solid #090B14;
-  box-shadow: inset 1px 1px 0 #C77DFF;
-  padding: 0.25rem 0.55rem;
-  border-radius: 0;
-  font-size: 0.72rem;
-}
-
-.card-links {
-  margin-top: auto;
-  padding-top: 1rem;
-  border-top: 2px dashed rgba(199, 125, 255, 0.3);
-  display: flex;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.card-links a {
-  font-family: var(--font-pixel);
-  color: var(--pink);
-  text-decoration: none;
-  font-size: 0.84rem;
-  font-weight: 700;
-  text-shadow: 1px 1px 0 #090B14;
-}
-
-.card-links a:hover { color: var(--emerald); }
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.35rem;
-}
-
-.stat-box {
-  background: #1C2038;
-  border: 3px solid #090B14;
-  box-shadow:
-    inset 3px 3px 0 rgba(255, 255, 255, 0.14),
-    inset -3px -3px 0 rgba(0, 0, 0, 0.55),
-    5px 5px 0 rgba(9, 11, 20, 0.85);
-  border-radius: 0;
-  padding: 1.4rem;
-}
-
-.stat-box h3 {
-  font-family: var(--font-pixel);
-  color: var(--purple);
-  font-size: 0.92rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  margin-bottom: 0.8rem;
-  text-shadow: 1px 1px 0 #090B14;
-}
-
-.stat-box ul { list-style: none; color: var(--text); font-size: 0.94rem; }
-.stat-box li { padding: 0.45rem 0; border-bottom: 1px dashed rgba(199, 125, 255, 0.25); }
-.stat-box li:last-child { border-bottom: none; }
-
-.about-text { max-width: 780px; color: var(--muted); font-size: 1.02rem; }
-footer { padding: 2.5rem 0 4rem; text-align: center; color: var(--muted); font-size: 0.9rem; }
-.disclaimer { font-family: var(--font-pixel); font-size: 0.74rem; margin-top: 0.45rem; opacity: 0.75; }
