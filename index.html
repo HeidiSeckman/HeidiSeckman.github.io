@@ -1090,12 +1090,17 @@
     <p class="spec-line"><strong>Solution:</strong> Built a custom Pandora sky-island dimension with a cosmic nebula skybox, rideable 3D Ikran flyers and Tulkun whales, and a dynamic Na'vi Avatar renderer.</p>
     <p class="spec-line"><strong>Verified Metric:</strong> Zero-drop 20 TPS performance across 20-whale underwater pods and 6-variant Ikran aerial AI flocks.</p>
     <div class="tags"><span class="tag">Java 21</span><span class="tag">Fabric API</span><span class="tag">Custom Skybox</span><span class="tag">3D Entity Physics</span></div>
+    <div class="card-links">
+      <a href="https://curseforge.com" target="_blank" rel="noopener">CurseForge</a>
+      <a href="https://github.com/HeidiSeckman" target="_blank" rel="noopener">GitHub</a>
+    </div>
   </div>
 </article>
+
   <article class="card" data-category="cpp-systems">
     <div class="card-media"><img src="logo-stranger-things.png" alt="Stranger Things: The Upside Down Logo"></div>
     <div class="card-body">
-      <div class="status-tag">In Development &bull; Full-World Overhaul &bull; Java 21 / Fabric</div>
+      <div class="status-tag">Shipped &bull; Full-World Overhaul &bull; Java 21 / Fabric</div>
       <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
         <h3 style="margin: 0;">Stranger Things: The Upside Down &mdash; Shadow Dimension &amp; Hive Boss Engine</h3>
         <button type="button" onclick="
@@ -1506,6 +1511,56 @@
 </script>
       </div>
     </section>
+<section id="mod-galleries" style="max-width: 1160px; margin: 48px auto; padding: 0 20px;">
+  <h2 style="margin-bottom: 8px;">In-Game Screenshot Albums</h2>
+  <p style="opacity: 0.8; margin-bottom: 24px;">Click any screenshot to inspect full-resolution worldgen, custom entity models, and lighting shaders.</p>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+    <!-- Album 1: Eywa's Reach -->
+    <div style="background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(34, 211, 238, 0.35); border-radius: 16px; padding: 20px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+        <h3 style="margin: 0; color: #67e8f9;">Eywa's Reach Album</h3>
+        <span style="font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(34, 211, 238, 0.15); color: #a5f3fc;">Pandora Realm</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+        <img src="eywa-shot-1.jpg" alt="Mother Tree" onclick="openLightbox(this.src, this.alt)" style="width: 100%; height: 130px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 1px solid rgba(255,255,255,0.1);">
+        <img src="eywa-shot-2.jpg" alt="Neon Ikran Flight" onclick="openLightbox(this.src, this.alt)" style="width: 100%; height: 130px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 1px solid rgba(255,255,255,0.1);">
+        <img src="eywa-shot-3.jpg" alt="Tulkun Pod" onclick="openLightbox(this.src, this.alt)" style="width: 100%; height: 130px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 1px solid rgba(255,255,255,0.1);">
+        <img src="eywa-shot-4.jpg" alt="Na'vi Avatar" onclick="openLightbox(this.src, this.alt)" style="width: 100%; height: 130px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 1px solid rgba(255,255,255,0.1);">
+      </div>
+    </div>
+
+    <!-- Album 2: Stranger Things -->
+    <div style="background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 16px; padding: 20px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+        <h3 style="margin: 0; color: #fca5a5;">Stranger Things Album</h3>
+        <span style="font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(239, 68, 68, 0.15); color: #fecaca;">The Upside Down</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+        <img src="st-shot-1.jpg" alt="Upside Down Rift" onclick="openLightbox(this.src, this.alt)" style="width: 100%; height: 130px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 1px solid rgba(255,255,255,0.1);">
+        <img src="st-shot-2.jpg" alt="Shadow Dimension" onclick="openLightbox(this.src, this.alt)" style="width: 100%; height: 130px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 1px solid rgba(255,255,255,0.1);">
+        <img src="st-shot-3.jpg" alt="Hawkins Lab Gate" onclick="openLightbox(this.src, this.alt)" style="width: 100%; height: 130px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 1px solid rgba(255,255,255,0.1);">
+        <img src="st-shot-4.jpg" alt="Hive Mind Spores" onclick="openLightbox(this.src, this.alt)" style="width: 100%; height: 130px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 1px solid rgba(255,255,255,0.1);">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fullscreen Lightbox Viewer -->
+<div id="albumLightbox" onclick="this.style.display='none'" style="display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.92); z-index: 9999; align-items: center; justify-content: center; flex-direction: column; padding: 24px; cursor: zoom-out;">
+  <img id="lightboxImg" src="" alt="" style="max-width: 92vw; max-height: 82vh; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 20px 60px rgba(0,0,0,0.8);">
+  <p id="lightboxCaption" style="color: #e2e8f0; margin-top: 12px; font-weight: 600;"></p>
+</div>
+
+<script>
+function openLightbox(src, caption) {
+  const box = document.getElementById('albumLightbox');
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightboxCaption').textContent = caption;
+  box.style.display = 'flex';
+}
+</script>
+
     <section id="specs">
       <div class="section-header"><h2>Inspect Character // Technical Specs</h2></div>
       <div class="stats-grid">
