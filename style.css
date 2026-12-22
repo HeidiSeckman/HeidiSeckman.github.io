@@ -316,3 +316,22 @@ h2 {
 .about-text { max-width: 780px; color: var(--muted); font-size: 1.02rem; }
 footer { padding: 2.5rem 0 4rem; text-align: center; color: var(--muted); font-size: 0.88rem; }
 .disclaimer { font-family: var(--font-pixel); font-size: 0.72rem; margin-top: 0.45rem; opacity: 0.6; }
+/* Fix Spacing Above Technical Specs & Match Pure-Black Album Cards */
+#mod-galleries {
+  margin-top: 2.5rem !important;
+  margin-bottom: 5.5rem !important;
+  padding-bottom: 4.5rem !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+#mod-galleries > div > div:first-child {
+  background: #050507 !important;
+  border: 1px solid rgba(0, 240, 255, 0.45) !important;
+  box-shadow: 0 0 32px rgba(0, 240, 255, 0.2) !important;
+}
+
+#mod-galleries > div > div:last-child {
+  background: #050507 !important;
+  border: 1px solid rgba(255, 36, 56, 0.45) !important;
+  box-shadow: 0 0 32px rgba(255, 36, 56, 0.2) !important;
+}
