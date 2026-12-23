@@ -400,3 +400,91 @@ footer { padding: 2.5rem 0 4rem; text-align: center; color: var(--muted); font-s
 .card:has(img[src="logo-pocketrealm.png"]) .card-media img {
   filter: drop-shadow(0 0 18px rgba(236, 72, 153, 0.8)) !important;
 }
+/* === Existing Minecraft Cards: Matching Borders & Logo Backlights === */
+
+/* Monster High (Gothic Magenta/Purple) */
+.card:has(img[src="logo-monster-high.png"]) {
+  border-color: #d946ef !important;
+  box-shadow: 0 0 24px rgba(217, 70, 239, 0.25) !important;
+}
+.card:has(img[src="logo-monster-high.png"]) .card-media {
+  background: radial-gradient(circle at center, rgba(217, 70, 239, 0.42) 0%, rgba(168, 85, 247, 0.14) 60%, transparent 100%) !important;
+}
+.card:has(img[src="logo-monster-high.png"]) .card-media img {
+  filter: drop-shadow(0 0 18px rgba(217, 70, 239, 0.8)) !important;
+}
+
+/* Barbie Big City (Malibu Hot Pink) */
+.card:has(img[src="logo-barbie-big-city.png"]) {
+  border-color: #ff2a85 !important;
+  box-shadow: 0 0 24px rgba(255, 42, 133, 0.25) !important;
+}
+.card:has(img[src="logo-barbie-big-city.png"]) .card-media {
+  background: radial-gradient(circle at center, rgba(255, 42, 133, 0.42) 0%, rgba(244, 114, 182, 0.14) 60%, transparent 100%) !important;
+}
+.card:has(img[src="logo-barbie-big-city.png"]) .card-media img {
+  filter: drop-shadow(0 0 18px rgba(255, 42, 133, 0.8)) !important;
+}
+
+/* Christmas Wonderland Video Card & Cross-Engine Series (Holiday Emerald Green) */
+.card:has(img[src="logo-wonderland-mc.png"]),
+.card:has(#cw-active-img) {
+  border-color: #10b981 !important;
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.25) !important;
+}
+.card:has(img[src="logo-wonderland-mc.png"]) .card-media,
+.card:has(#cw-active-img) .card-media {
+  background: radial-gradient(circle at center, rgba(16, 185, 129, 0.42) 0%, rgba(5, 150, 105, 0.14) 60%, transparent 100%) !important;
+}
+.card:has(img[src="logo-wonderland-mc.png"]) .card-media > img,
+.card:has(#cw-active-img) #cw-active-img {
+  filter: drop-shadow(0 0 18px rgba(16, 185, 129, 0.8)) !important;
+}
+
+/* RUN Horror Mod (Crimson Red) */
+.card:has(img[src="logo-run.png"]) {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 24px rgba(220, 38, 38, 0.28) !important;
+}
+.card:has(img[src="logo-run.png"]) .card-media {
+  background: radial-gradient(circle at center, rgba(220, 38, 38, 0.45) 0%, rgba(153, 27, 27, 0.16) 60%, transparent 100%) !important;
+}
+.card:has(img[src="logo-run.png"]) .card-media img {
+  filter: drop-shadow(0 0 18px rgba(220, 38, 38, 0.85)) !important;
+}
+
+/* Haddonfield Horror (Pumpkin Orange) */
+.card:has(img[src="logo-haddonfield.png"]) {
+  border-color: #f97316 !important;
+  box-shadow: 0 0 24px rgba(249, 115, 22, 0.25) !important;
+}
+.card:has(img[src="logo-haddonfield.png"]) .card-media {
+  background: radial-gradient(circle at center, rgba(249, 115, 22, 0.42) 0%, rgba(234, 88, 12, 0.14) 60%, transparent 100%) !important;
+}
+.card:has(img[src="logo-haddonfield.png"]) .card-media img {
+  filter: drop-shadow(0 0 18px rgba(249, 115, 22, 0.8)) !important;
+}
+
+/* Eywa's Reach (Pandora Cyan) */
+.card:has(img[src="logo-eywas-reach.png"]) {
+  border-color: #00f0ff !important;
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.25) !important;
+}
+.card:has(img[src="logo-eywas-reach.png"]) .card-media {
+  background: radial-gradient(circle at center, rgba(0, 240, 255, 0.42) 0%, rgba(6, 182, 212, 0.14) 60%, transparent 100%) !important;
+}
+.card:has(img[src="logo-eywas-reach.png"]) .card-media img {
+  filter: drop-shadow(0 0 18px rgba(0, 240, 255, 0.8)) !important;
+}
+
+/* Stranger Things: The Upside Down (Rift Scarlet) */
+.card:has(img[src="logo-stranger-things.png"]) {
+  border-color: #ff2438 !important;
+  box-shadow: 0 0 24px rgba(255, 36, 56, 0.28) !important;
+}
+.card:has(img[src="logo-stranger-things.png"]) .card-media {
+  background: radial-gradient(circle at center, rgba(255, 36, 56, 0.45) 0%, rgba(185, 28, 28, 0.16) 60%, transparent 100%) !important;
+}
+.card:has(img[src="logo-stranger-things.png"]) .card-media img {
+  filter: drop-shadow(0 0 18px rgba(255, 36, 56, 0.85)) !important;
+}
