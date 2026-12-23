@@ -339,3 +339,64 @@ footer { padding: 2.5rem 0 4rem; text-align: center; color: var(--muted); font-s
   box-shadow: 0 0 24px rgba(var(--card-rgb), 0.85) !important;
   transform: translateY(-2px);
 }
+/* === 5 New Project Card Borders & Logo Backlights === */
+
+/* 1. Stalker AI 2.0 (Dark Orange) */
+.card:has(img[src="logo-stalker.png"]) {
+  border-color: #ea580c !important;
+  box-shadow: 0 0 24px rgba(234, 88, 12, 0.25) !important;
+}
+.card:has(img[src="logo-stalker.png"]) .card-media {
+  background: radial-gradient(circle at center, rgba(234, 88, 12, 0.45) 0%, rgba(154, 52, 18, 0.15) 60%, transparent 100%) !important;
+}
+.card:has(img[src="logo-stalker.png"]) .card-media img {
+  filter: drop-shadow(0 0 18px rgba(234, 88, 12, 0.8)) !important;
+}
+
+/* 2. Multi-Phase Raid Boss Engine (Light Purple) */
+.card:has(img[src="logo-raidboss.png"]) {
+  border-color: #c084fc !important;
+  box-shadow: 0 0 24px rgba(192, 132, 252, 0.25) !important;
+}
+.card:has(img[src="logo-raidboss.png"]) .card-media {
+  background: radial-gradient(circle at center, rgba(192, 132, 252, 0.45) 0%, rgba(168, 85, 247, 0.15) 60%, transparent 100%) !important;
+}
+.card:has(img[src="logo-raidboss.png"]) .card-media img {
+  filter: drop-shadow(0 0 18px rgba(192, 132, 252, 0.8)) !important;
+}
+
+/* 3. Swarm Engine (Brown) */
+.card:has(img[src="logo-swarm.png"]) {
+  border-color: #92400e !important;
+  box-shadow: 0 0 24px rgba(146, 64, 14, 0.3) !important;
+}
+.card:has(img[src="logo-swarm.png"]) .card-media {
+  background: radial-gradient(circle at center, rgba(146, 64, 14, 0.52) 0%, rgba(120, 53, 15, 0.18) 60%, transparent 100%) !important;
+}
+.card:has(img[src="logo-swarm.png"]) .card-media img {
+  filter: drop-shadow(0 0 18px rgba(180, 83, 9, 0.85)) !important;
+}
+
+/* 4. World Radar (Dark Blue) */
+.card:has(img[src="logo-worldradar.png"]) {
+  border-color: #1d4ed8 !important;
+  box-shadow: 0 0 24px rgba(29, 78, 216, 0.3) !important;
+}
+.card:has(img[src="logo-worldradar.png"]) .card-media {
+  background: radial-gradient(circle at center, rgba(29, 78, 216, 0.52) 0%, rgba(30, 58, 138, 0.18) 60%, transparent 100%) !important;
+}
+.card:has(img[src="logo-worldradar.png"]) .card-media img {
+  filter: drop-shadow(0 0 18px rgba(37, 99, 235, 0.85)) !important;
+}
+
+/* 5. PocketRealm (Pink) */
+.card:has(img[src="logo-pocketrealm.png"]) {
+  border-color: #ec4899 !important;
+  box-shadow: 0 0 24px rgba(236, 72, 153, 0.25) !important;
+}
+.card:has(img[src="logo-pocketrealm.png"]) .card-media {
+  background: radial-gradient(circle at center, rgba(236, 72, 153, 0.45) 0%, rgba(190, 24, 93, 0.15) 60%, transparent 100%) !important;
+}
+.card:has(img[src="logo-pocketrealm.png"]) .card-media img {
+  filter: drop-shadow(0 0 18px rgba(236, 72, 153, 0.8)) !important;
+}
