@@ -1,9 +1,13 @@
+@import url('https://googleapis.com');
+
 :root {
-  --bg: #000000;
-  --surface: #060609;
+  --bg: #030305;
+  --surface: #08090d;
+  --surface-elevated: #0d1017;
   --text: #f8fafc;
   --muted: #94a3b8;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-pixel: 'Silkscreen', ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-title: 'Press Start 2P', ui-monospace, monospace;
 }
@@ -12,166 +16,269 @@
 html { scroll-behavior: smooth; }
 
 body {
-  background: #000000 !important;
-  background-image: none !important;
+  background: radial-gradient(circle at 50% 0%, #0b0e17 0%, #030305 55%) !important;
   color: var(--text);
   font-family: var(--font-sans);
   line-height: 1.65;
   padding: 0 1.5rem;
   overflow-x: hidden;
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
 
 #arcane-bg, body::before, body::after { display: none !important; }
-.container { max-width: 1140px; margin: 0 auto; position: relative; z-index: 1; }
+.container { max-width: 1160px; margin: 0 auto; position: relative; z-index: 1; }
 
 /* Studio Top Navigation Bar */
 header {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 1rem 1.5rem; margin-top: 1.5rem;
-  background: #050507;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  margin-top: 1.5rem;
+  background: rgba(8, 9, 13, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
   border-left: 3px solid #ffffff;
   border-right: 3px solid #ffffff;
-  border-radius: 6px;
-  flex-wrap: wrap; gap: 1rem;
+  border-radius: 8px;
+  flex-wrap: wrap;
+  gap: 1rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
 }
 
 .brand {
-  display: flex; align-items: center; gap: 0.85rem;
-  font-family: var(--font-pixel); font-weight: 700; font-size: 0.98rem;
-  letter-spacing: 1.5px; text-transform: uppercase; color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 0.96rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #ffffff;
   cursor: pointer;
 }
 
 .brand-logo {
-  width: 38px; height: 38px; border-radius: 6px;
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.45);
   box-shadow: 0 0 16px rgba(255, 255, 255, 0.25);
   object-fit: cover;
 }
 
 nav { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
 .nav-tab {
-  color: var(--muted); text-decoration: none;
-  padding: 0.5rem 0.95rem; border-radius: 4px;
-  background: transparent;
-  font-family: var(--font-pixel); font-size: 0.74rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.8px;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.52rem 0.95rem;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.02);
+  font-family: var(--font-pixel);
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  cursor: pointer; transition: all 0.2s ease;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
+
 .nav-tab:hover {
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.4);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.07);
 }
+
 .nav-tab.active {
-  background: #ffffff; color: #000000; border-color: #ffffff;
-  box-shadow: 0 0 22px rgba(255, 255, 255, 0.4);
+  background: #ffffff;
+  color: #030305;
+  border-color: #ffffff;
+  box-shadow: 0 0 22px rgba(255, 255, 255, 0.38);
 }
 
 /* Tab Panels */
 .view-panel { display: none; animation: fadeView 0.28s ease; }
 .view-panel.active { display: block; }
-@keyframes fadeView { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeView {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 /* Landing Page Hero Split with Backlit Portrait */
 .hero {
   position: relative;
-  display: grid; grid-template-columns: 1.35fr 0.65fr;
-  gap: 2.5rem; align-items: center;
-  padding: 4rem 2.5rem; margin-top: 1.75rem;
-  background: radial-gradient(circle at 82% 50%, rgba(255, 255, 255, 0.06) 0%, #000000 68%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 2.5rem;
+  align-items: center;
+  padding: 4rem 2.75rem;
+  margin-top: 1.75rem;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 82% 50%, rgba(255, 255, 255, 0.08) 0%, #06070b 70%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
 }
-@media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding: 3rem 1.5rem; } }
+
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+}
 
 .hero::before {
   content: "SYS.PORTFOLIO // 60 FPS TARGET // REMOTE US";
-  position: absolute; top: 14px; right: 20px;
-  font-family: var(--font-pixel); font-size: 0.66rem;
-  letter-spacing: 1.4px; color: rgba(255, 255, 255, 0.35);
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  letter-spacing: 1.4px;
+  color: rgba(255, 255, 255, 0.38);
 }
 
-.hero-portrait-wrap {
-  display: flex; justify-content: center; align-items: center;
-}
+.hero-portrait-wrap { display: flex; justify-content: center; align-items: center; }
 
 .hero-portrait {
-  width: 245px; height: 245px; object-fit: cover;
-  border-radius: 14px;
+  width: 245px;
+  height: 245px;
+  object-fit: cover;
+  border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 0 42px rgba(255, 255, 255, 0.24), 0 18px 40px rgba(0, 0, 0, 0.95);
+  box-shadow: 0 0 42px rgba(255, 255, 255, 0.22), 0 18px 40px rgba(0, 0, 0, 0.95);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
 .hero-portrait:hover {
   transform: scale(1.03);
-  box-shadow: 0 0 56px rgba(255, 255, 255, 0.42), 0 20px 50px rgba(0, 0, 0, 0.98);
+  box-shadow: 0 0 56px rgba(255, 255, 255, 0.4), 0 20px 50px rgba(0, 0, 0, 0.98);
 }
 
 .badge {
-  display: inline-block; font-family: var(--font-pixel);
+  display: inline-block;
+  font-family: var(--font-pixel);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #ffffff; font-size: 0.74rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 1px;
-  padding: 0.4rem 0.95rem; border-radius: 4px; margin-bottom: 1.35rem;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0.42rem 0.95rem;
+  border-radius: 5px;
+  margin-bottom: 1.35rem;
 }
 
 .hero h1 {
   font-family: var(--font-title);
-  font-size: clamp(1.25rem, 2.5vw, 1.95rem);
-  line-height: 1.5; margin-bottom: 1.2rem; color: #ffffff;
+  font-size: clamp(1.25rem, 2.4vw, 1.9rem);
+  line-height: 1.55;
+  margin-bottom: 1.25rem;
+  color: #ffffff;
 }
+
 .hero h1 span {
   text-decoration: underline;
   text-decoration-color: rgba(255, 255, 255, 0.45);
   text-underline-offset: 8px;
-  text-shadow: 0 0 24px rgba(255, 255, 255, 0.55);
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.5);
 }
 
-.hero p { color: var(--muted); font-size: 1.02rem; margin-bottom: 2rem; }
+.hero p {
+  color: #cbd5e1;
+  font-size: 1.03rem;
+  line-height: 1.7;
+  max-width: 620px;
+  margin-bottom: 2rem;
+}
+
 .hero-actions { display: flex; gap: 0.9rem; flex-wrap: wrap; }
 
 .btn {
-  display: inline-block; padding: 0.8rem 1.45rem; border-radius: 4px;
-  font-family: var(--font-pixel); font-weight: 700; text-transform: uppercase;
-  text-decoration: none; font-size: 0.78rem; letter-spacing: 0.9px;
-  cursor: pointer; transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.5rem;
+  border-radius: 6px;
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-size: 0.76rem;
+  letter-spacing: 0.9px;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
+
 .btn-primary {
-  background: #ffffff; color: #000000; border: 1px solid #ffffff;
-  box-shadow: 0 0 24px rgba(255, 255, 255, 0.35);
+  background: #ffffff;
+  color: #030305;
+  border: 1px solid #ffffff;
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.32);
 }
-.btn-primary:hover { background: transparent; color: #ffffff; box-shadow: 0 0 32px rgba(255, 255, 255, 0.6); }
+
+.btn-primary:hover {
+  background: transparent;
+  color: #ffffff;
+  box-shadow: 0 0 32px rgba(255, 255, 255, 0.58);
+  transform: translateY(-2px);
+}
+
 .btn-secondary {
-  background: transparent; color: #ffffff;
+  background: rgba(255, 255, 255, 0.03);
+  color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.32);
 }
-.btn-secondary:hover { border-color: #ffffff; background: rgba(255, 255, 255, 0.08); }
 
-section { padding: 3.5rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-.section-header {
-  display: flex; justify-content: space-between; align-items: center;
-  flex-wrap: wrap; gap: 1rem; margin-bottom: 2.25rem;
+.btn-secondary:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
 }
+section {
+  padding: 3.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+}
+
 h2 {
   font-family: var(--font-title);
   font-size: clamp(0.95rem, 1.75vw, 1.22rem);
-  line-height: 1.4; color: #ffffff; text-transform: uppercase; letter-spacing: 1px;
+  line-height: 1.45;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
-/* Spacious Card Grids (Zero Touching Boxes) */
+
+/* Spacious Card Grids */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2.5rem;
   align-items: stretch;
 }
-@media (max-width: 820px) { .projects-grid { grid-template-columns: 1fr; } }
+
+@media (max-width: 820px) {
+  .projects-grid { grid-template-columns: 1fr; }
+}
 
 .video-showcase-stack {
-  display: flex; flex-direction: column; gap: 3rem; margin-bottom: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  margin-bottom: 3.5rem;
 }
 
 /* Per-Card Unified Neon Color Engine */
@@ -179,147 +286,169 @@ h2 {
   --card-neon: #ffffff;
   --card-rgb: 255, 255, 255;
   position: relative;
-  background: #050507 !important;
-  border: 1px solid rgba(var(--card-rgb), 0.48) !important;
-  border-radius: 12px;
+  background: linear-gradient(180deg, #08090e 0%, #050507 100%) !important;
+  border: 1px solid rgba(var(--card-rgb), 0.5) !important;
+  border-radius: 14px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.96), 0 0 32px rgba(var(--card-rgb), 0.22);
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
+
 .card:hover {
   transform: translateY(-5px);
   border-color: var(--card-neon) !important;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.98), 0 0 48px rgba(var(--card-rgb), 0.5);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.98), 0 0 48px rgba(var(--card-rgb), 0.48);
 }
 
-/* Exact Project Color Locks (Including Acid Volt #ccff00 for RUN) */
-.card:has(img[src*="stranger"])  { --card-neon: #ff2438; --card-rgb: 255, 36, 56; }
-.card:has(img[src*="barbie"])    { --card-neon: #ffe600; --card-rgb: 255, 230, 0; }
-.card:has(img[src*="eywa"])      { --card-neon: #00f0ff; --card-rgb: 0, 240, 255; }
-.card:has(img[src*="monster"])   { --card-neon: #b84dff; --card-rgb: 184, 77, 255; }
-.card:has(img[src*="haddon"])    { --card-neon: #ff7700; --card-rgb: 255, 119, 0; }
-.card:has(img[src*="run"])       { --card-neon: #ccff00; --card-rgb: 204, 255, 0; }
+/* Exact Project Color Locks (Existing + 5 New Builds) */
+.card:has(img[src*="stranger"])     { --card-neon: #ff2438; --card-rgb: 255, 36, 56; }
+.card:has(img[src*="barbie"])       { --card-neon: #ffe600; --card-rgb: 255, 230, 0; }
+.card:has(img[src*="eywa"])         { --card-neon: #00f0ff; --card-rgb: 0, 240, 255; }
+.card:has(img[src*="monster"])      { --card-neon: #b84dff; --card-rgb: 184, 77, 255; }
+.card:has(img[src*="haddon"])       { --card-neon: #ff7700; --card-rgb: 255, 119, 0; }
+.card:has(img[src*="run"])          { --card-neon: #ccff00; --card-rgb: 204, 255, 0; }
 .card:has(#cw-active-img),
-.card:has(img[src*="wonderland"]) { --card-neon: #00ff66; --card-rgb: 0, 255, 102; }
+.card:has(img[src*="wonderland"])   { --card-neon: #00ff66; --card-rgb: 0, 255, 102; }
+
+/* 5 New Project Colors */
+.card:has(img[src*="stalker"])      { --card-neon: #ea580c; --card-rgb: 234, 88, 12; }
+.card:has(img[src*="raidboss"])     { --card-neon: #c084fc; --card-rgb: 192, 132, 252; }
+.card:has(img[src*="swarm"])        { --card-neon: #b45309; --card-rgb: 180, 83, 9; }
+.card:has(img[src*="worldradar"])   { --card-neon: #2563eb; --card-rgb: 37, 99, 235; }
+.card:has(img[src*="pocketrealm"])  { --card-neon: #ec4899; --card-rgb: 236, 72, 153; }
 
 .card-media {
-  min-height: 205px;
-  background: radial-gradient(circle at 50% 50%, rgba(var(--card-rgb), 0.16) 0%, #000000 78%) !important;
-  border-bottom: 1px solid rgba(var(--card-rgb), 0.28) !important;
-  display: flex; align-items: center; justify-content: center;
-  padding: 1.5rem; position: relative;
+  min-height: 210px;
+  background: radial-gradient(circle at 50% 50%, rgba(var(--card-rgb), 0.18) 0%, #030305 78%) !important;
+  border-bottom: 1px solid rgba(var(--card-rgb), 0.3) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  position: relative;
 }
 
 .card-media > img {
-  max-height: 150px; max-width: 150px;
-  width: auto; height: auto; object-fit: contain;
+  max-height: 155px;
+  max-width: 155px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
   border-radius: 10px;
   filter: drop-shadow(0 0 24px rgba(var(--card-rgb), 0.72));
   transition: transform 0.25s ease, filter 0.25s ease;
 }
+
 .card:hover .card-media > img {
   transform: scale(1.06);
   filter: drop-shadow(0 0 34px rgba(var(--card-rgb), 0.95));
 }
 
 #cw-active-img {
-  position: absolute !important; inset: 0 !important;
-  width: 100% !important; height: 100% !important;
-  max-height: none !important; max-width: none !important;
-  object-fit: cover !important; z-index: 0 !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  z-index: 0 !important;
 }
 #cw-active-img + div { z-index: 2 !important; }
 
 .card-body {
-  padding: 1.65rem; display: flex; flex-direction: column;
-  flex-grow: 1; position: relative; z-index: 1;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  position: relative;
+  z-index: 1;
 }
 
 .status-tag, .card-meta {
-  font-family: var(--font-pixel); font-size: 0.74rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.8px;
+  font-family: var(--font-pixel);
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
   color: var(--card-neon);
   text-shadow: 0 0 12px rgba(var(--card-rgb), 0.45);
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.65rem;
 }
 
 .card h3 {
-  font-family: var(--font-sans); font-size: 1.2rem; font-weight: 700;
-  color: #ffffff; margin-bottom: 0.95rem; line-height: 1.35;
+  font-family: var(--font-sans);
+  font-size: 1.24rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  margin-bottom: 1rem;
+  line-height: 1.35;
 }
 
-.spec-line, .card-body p { font-size: 0.92rem; color: var(--muted); margin-bottom: 0.65rem; }
-.spec-line strong, .card-body p strong { color: #f8fafc; font-weight: 600; }
+.spec-line, .card-body p {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: #a8b5c8;
+  margin-bottom: 0.7rem;
+}
 
-.tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1.1rem 0 1.35rem; }
+.spec-line strong, .card-body p strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.spec-line code, .card-body code {
+  font-family: var(--font-pixel);
+  font-size: 0.78em;
+  padding: 0.12rem 0.4rem;
+  border-radius: 4px;
+  background: rgba(var(--card-rgb), 0.12);
+  color: var(--card-neon);
+  border: 1px solid rgba(var(--card-rgb), 0.25);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48rem;
+  margin: 1.15rem 0 1.4rem;
+}
+
 .tag {
   font-family: var(--font-pixel);
   background: rgba(var(--card-rgb), 0.12);
   color: var(--card-neon);
   border: 1px solid rgba(var(--card-rgb), 0.42);
-  padding: 0.25rem 0.65rem; border-radius: 4px; font-size: 0.72rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: 5px;
+  font-size: 0.71rem;
+  letter-spacing: 0.3px;
 }
 
 .card-links {
-  margin-top: auto; padding-top: 1.1rem;
-  border-top: 1px solid rgba(var(--card-rgb), 0.22);
-  display: flex; justify-content: space-between; align-items: center;
-  gap: 0.75rem; flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(var(--card-rgb), 0.24);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
-.card-links a, .card-body button, .card-body a[style] {
-  font-family: var(--font-pixel) !important;
-  color: var(--card-neon) !important;
-  text-decoration: none !important;
-  font-size: 0.76rem !important; font-weight: 700 !important;
-  padding: 0.42rem 0.95rem !important; border-radius: 4px !important;
-  background: rgba(var(--card-rgb), 0.12) !important;
-  border: 1px solid rgba(var(--card-rgb), 0.48) !important;
-  cursor: pointer; transition: all 0.2s ease !important;
-}
-.card-links a:hover, .card-body button:hover, .card-body a[style]:hover {
-  background: var(--card-neon) !important;
-  color: #000000 !important;
-  border-color: var(--card-neon) !important;
-  box-shadow: 0 0 22px rgba(var(--card-rgb), 0.85) !important;
-}
-
-/* Albums, Specs & About */
-#mod-galleries { margin-top: 3rem !important; padding-bottom: 4rem !important; }
-#mod-galleries > div > div:first-child { background: #050507 !important; border: 1px solid rgba(0, 240, 255, 0.45) !important; box-shadow: 0 0 32px rgba(0, 240, 255, 0.2) !important; }
-#mod-galleries > div > div:last-child { background: #050507 !important; border: 1px solid rgba(255, 36, 56, 0.45) !important; box-shadow: 0 0 32px rgba(255, 36, 56, 0.2) !important; }
-
-.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.75rem; }
-.stat-box {
-  background: #050507; border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 8px; padding: 1.65rem; transition: all 0.2s ease;
-}
-.stat-box:hover { border-color: #ffffff; box-shadow: 0 0 28px rgba(255, 255, 255, 0.16); }
-.stat-box h3 { font-family: var(--font-pixel); color: #ffffff; font-size: 0.88rem; text-transform: uppercase; margin-bottom: 0.9rem; }
-.stat-box ul { list-style: none; color: var(--text); font-size: 0.92rem; }
-.stat-box li { padding: 0.5rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
-.stat-box li:last-child { border-bottom: none; }
-
-#about > div {
-  background: #050507 !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  box-shadow: 0 0 36px rgba(255, 255, 255, 0.12) !important;
-}
-
-.about-text { max-width: 780px; color: var(--muted); font-size: 1.02rem; }
-footer { padding: 2.5rem 0 4rem; text-align: center; color: var(--muted); font-size: 0.88rem; }
-.disclaimer { font-family: var(--font-pixel); font-size: 0.72rem; margin-top: 0.45rem; opacity: 0.6; }
 /* Synchronized Neon Pill Buttons for All Card Links & Interactive Controls */
+.card-links a,
 .card-body button,
 .card-body a {
   font-family: var(--font-pixel) !important;
   color: var(--card-neon) !important;
   text-decoration: none !important;
-  font-size: 0.78rem !important;
+  font-size: 0.75rem !important;
   font-weight: 700 !important;
-  padding: 0.48rem 1.05rem !important;
+  padding: 0.5rem 1.05rem !important;
   border-radius: 999px !important;
   background: rgba(var(--card-rgb), 0.14) !important;
   border: 1px solid rgba(var(--card-rgb), 0.55) !important;
@@ -331,260 +460,79 @@ footer { padding: 2.5rem 0 4rem; text-align: center; color: var(--muted); font-s
   transition: all 0.2s ease !important;
 }
 
+.card-links a:hover,
 .card-body button:hover,
 .card-body a:hover {
   background: var(--card-neon) !important;
-  color: #000000 !important;
+  color: #030305 !important;
   border-color: var(--card-neon) !important;
   box-shadow: 0 0 24px rgba(var(--card-rgb), 0.85) !important;
   transform: translateY(-2px);
 }
-/* === 5 New Project Card Borders & Logo Backlights === */
 
-/* 1. Stalker AI 2.0 (Dark Orange) */
-.card:has(img[src="logo-stalker.png"]) {
-  border-color: #ea580c !important;
-  box-shadow: 0 0 24px rgba(234, 88, 12, 0.25) !important;
+/* Albums, Specs & About */
+#mod-galleries { margin-top: 3rem !important; padding-bottom: 4rem !important; }
+#mod-galleries > div > div:first-child {
+  background: #050507 !important;
+  border: 1px solid rgba(0, 240, 255, 0.45) !important;
+  box-shadow: 0 0 32px rgba(0, 240, 255, 0.2) !important;
 }
-.card:has(img[src="logo-stalker.png"]) .card-media {
-  background: radial-gradient(circle at center, rgba(234, 88, 12, 0.45) 0%, rgba(154, 52, 18, 0.15) 60%, transparent 100%) !important;
-}
-.card:has(img[src="logo-stalker.png"]) .card-media img {
-  filter: drop-shadow(0 0 18px rgba(234, 88, 12, 0.8)) !important;
-}
-
-/* 2. Multi-Phase Raid Boss Engine (Light Purple) */
-.card:has(img[src="logo-raidboss.png"]) {
-  border-color: #c084fc !important;
-  box-shadow: 0 0 24px rgba(192, 132, 252, 0.25) !important;
-}
-.card:has(img[src="logo-raidboss.png"]) .card-media {
-  background: radial-gradient(circle at center, rgba(192, 132, 252, 0.45) 0%, rgba(168, 85, 247, 0.15) 60%, transparent 100%) !important;
-}
-.card:has(img[src="logo-raidboss.png"]) .card-media img {
-  filter: drop-shadow(0 0 18px rgba(192, 132, 252, 0.8)) !important;
+#mod-galleries > div > div:last-child {
+  background: #050507 !important;
+  border: 1px solid rgba(255, 36, 56, 0.45) !important;
+  box-shadow: 0 0 32px rgba(255, 36, 56, 0.2) !important;
 }
 
-/* 3. Swarm Engine (Brown) */
-.card:has(img[src="logo-swarm.png"]) {
-  border-color: #92400e !important;
-  box-shadow: 0 0 24px rgba(146, 64, 14, 0.3) !important;
-}
-.card:has(img[src="logo-swarm.png"]) .card-media {
-  background: radial-gradient(circle at center, rgba(146, 64, 14, 0.52) 0%, rgba(120, 53, 15, 0.18) 60%, transparent 100%) !important;
-}
-.card:has(img[src="logo-swarm.png"]) .card-media img {
-  filter: drop-shadow(0 0 18px rgba(180, 83, 9, 0.85)) !important;
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.75rem;
 }
 
-/* 4. World Radar (Dark Blue) */
-.card:has(img[src="logo-worldradar.png"]) {
-  border-color: #1d4ed8 !important;
-  box-shadow: 0 0 24px rgba(29, 78, 216, 0.3) !important;
-}
-.card:has(img[src="logo-worldradar.png"]) .card-media {
-  background: radial-gradient(circle at center, rgba(29, 78, 216, 0.52) 0%, rgba(30, 58, 138, 0.18) 60%, transparent 100%) !important;
-}
-.card:has(img[src="logo-worldradar.png"]) .card-media img {
-  filter: drop-shadow(0 0 18px rgba(37, 99, 235, 0.85)) !important;
+.stat-box {
+  background: linear-gradient(180deg, #08090e 0%, #050507 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 1.75rem;
+  transition: all 0.2s ease;
 }
 
-/* 5. PocketRealm (Pink) */
-.card:has(img[src="logo-pocketrealm.png"]) {
-  border-color: #ec4899 !important;
-  box-shadow: 0 0 24px rgba(236, 72, 153, 0.25) !important;
-}
-.card:has(img[src="logo-pocketrealm.png"]) .card-media {
-  background: radial-gradient(circle at center, rgba(236, 72, 153, 0.45) 0%, rgba(190, 24, 93, 0.15) 60%, transparent 100%) !important;
-}
-.card:has(img[src="logo-pocketrealm.png"]) .card-media img {
-  filter: drop-shadow(0 0 18px rgba(236, 72, 153, 0.8)) !important;
-}
-/* === Existing Minecraft Cards: Matching Borders & Logo Backlights === */
-
-/* Monster High (Gothic Magenta/Purple) */
-.card:has(img[src="logo-monster-high.png"]) {
-  border-color: #d946ef !important;
-  box-shadow: 0 0 24px rgba(217, 70, 239, 0.25) !important;
-}
-.card:has(img[src="logo-monster-high.png"]) .card-media {
-  background: radial-gradient(circle at center, rgba(217, 70, 239, 0.42) 0%, rgba(168, 85, 247, 0.14) 60%, transparent 100%) !important;
-}
-.card:has(img[src="logo-monster-high.png"]) .card-media img {
-  filter: drop-shadow(0 0 18px rgba(217, 70, 239, 0.8)) !important;
+.stat-box:hover {
+  border-color: #ffffff;
+  box-shadow: 0 0 28px rgba(255, 255, 255, 0.18);
+  transform: translateY(-3px);
 }
 
-/* Barbie Big City (Malibu Hot Pink) */
-.card:has(img[src="logo-barbie-big-city.png"]) {
-  border-color: #ff2a85 !important;
-  box-shadow: 0 0 24px rgba(255, 42, 133, 0.25) !important;
-}
-.card:has(img[src="logo-barbie-big-city.png"]) .card-media {
-  background: radial-gradient(circle at center, rgba(255, 42, 133, 0.42) 0%, rgba(244, 114, 182, 0.14) 60%, transparent 100%) !important;
-}
-.card:has(img[src="logo-barbie-big-city.png"]) .card-media img {
-  filter: drop-shadow(0 0 18px rgba(255, 42, 133, 0.8)) !important;
+.stat-box h3 {
+  font-family: var(--font-pixel);
+  color: #ffffff;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
 }
 
-/* Christmas Wonderland Video Card & Cross-Engine Series (Holiday Emerald Green) */
-.card:has(img[src="logo-wonderland-mc.png"]),
-.card:has(#cw-active-img) {
-  border-color: #10b981 !important;
-  box-shadow: 0 0 24px rgba(16, 185, 129, 0.25) !important;
-}
-.card:has(img[src="logo-wonderland-mc.png"]) .card-media,
-.card:has(#cw-active-img) .card-media {
-  background: radial-gradient(circle at center, rgba(16, 185, 129, 0.42) 0%, rgba(5, 150, 105, 0.14) 60%, transparent 100%) !important;
-}
-.card:has(img[src="logo-wonderland-mc.png"]) .card-media > img,
-.card:has(#cw-active-img) #cw-active-img {
-  filter: drop-shadow(0 0 18px rgba(16, 185, 129, 0.8)) !important;
+.stat-box ul { list-style: none; color: var(--text); font-size: 0.92rem; }
+.stat-box li { padding: 0.52rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.stat-box li:last-child { border-bottom: none; }
+
+#about > div {
+  background: linear-gradient(180deg, #08090e 0%, #050507 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 0 36px rgba(255, 255, 255, 0.12) !important;
 }
 
-/* RUN Horror Mod (Crimson Red) */
-.card:has(img[src="logo-run.png"]) {
-  border-color: #dc2626 !important;
-  box-shadow: 0 0 24px rgba(220, 38, 38, 0.28) !important;
-}
-.card:has(img[src="logo-run.png"]) .card-media {
-  background: radial-gradient(circle at center, rgba(220, 38, 38, 0.45) 0%, rgba(153, 27, 27, 0.16) 60%, transparent 100%) !important;
-}
-.card:has(img[src="logo-run.png"]) .card-media img {
-  filter: drop-shadow(0 0 18px rgba(220, 38, 38, 0.85)) !important;
+.about-text { max-width: 780px; color: #cbd5e1; font-size: 1.02rem; line-height: 1.7; }
+
+footer {
+  padding: 2.5rem 0 4rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88rem;
 }
 
-/* Haddonfield Horror (Pumpkin Orange) */
-.card:has(img[src="logo-haddonfield.png"]) {
-  border-color: #f97316 !important;
-  box-shadow: 0 0 24px rgba(249, 115, 22, 0.25) !important;
-}
-.card:has(img[src="logo-haddonfield.png"]) .card-media {
-  background: radial-gradient(circle at center, rgba(249, 115, 22, 0.42) 0%, rgba(234, 88, 12, 0.14) 60%, transparent 100%) !important;
-}
-.card:has(img[src="logo-haddonfield.png"]) .card-media img {
-  filter: drop-shadow(0 0 18px rgba(249, 115, 22, 0.8)) !important;
-}
-
-/* Eywa's Reach (Pandora Cyan) */
-.card:has(img[src="logo-eywas-reach.png"]) {
-  border-color: #00f0ff !important;
-  box-shadow: 0 0 24px rgba(0, 240, 255, 0.25) !important;
-}
-.card:has(img[src="logo-eywas-reach.png"]) .card-media {
-  background: radial-gradient(circle at center, rgba(0, 240, 255, 0.42) 0%, rgba(6, 182, 212, 0.14) 60%, transparent 100%) !important;
-}
-.card:has(img[src="logo-eywas-reach.png"]) .card-media img {
-  filter: drop-shadow(0 0 18px rgba(0, 240, 255, 0.8)) !important;
-}
-
-/* Stranger Things: The Upside Down (Rift Scarlet) */
-.card:has(img[src="logo-stranger-things.png"]) {
-  border-color: #ff2438 !important;
-  box-shadow: 0 0 24px rgba(255, 36, 56, 0.28) !important;
-}
-.card:has(img[src="logo-stranger-things.png"]) .card-media {
-  background: radial-gradient(circle at center, rgba(255, 36, 56, 0.45) 0%, rgba(185, 28, 28, 0.16) 60%, transparent 100%) !important;
-}
-.card:has(img[src="logo-stranger-things.png"]) .card-media img {
-  filter: drop-shadow(0 0 18px rgba(255, 36, 56, 0.85)) !important;
-}
-/* === Pill-Shaped Colored Buttons for All Grid Cards (.card-links) === */
-
-/* Base Pill Shape for All .card-links Buttons (WoW stays sleek monochrome) */
-.card-links {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  gap: 8px !important;
-  margin-top: 14px !important;
-}
-.card-links a {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 6px !important;
-  padding: 7px 14px !important;
-  border-radius: 999px !important;
-  font-size: 12px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.4px !important;
-  text-decoration: none !important;
-  background: rgba(255, 255, 255, 0.06) !important;
-  border: 1px solid rgba(255, 255, 255, 0.25) !important;
-  color: #f8fafc !important;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease !important;
-}
-.card-links a:hover {
-  transform: translateY(-1px) !important;
-  background: rgba(255, 255, 255, 0.12) !important;
-}
-
-/* 1. Stalker AI 2.0 (Dark Orange Pills) */
-.card:has(img[src="logo-stalker.png"]) .card-links a {
-  background: rgba(234, 88, 12, 0.16) !important;
-  border-color: #ea580c !important;
-  color: #fdba74 !important;
-  box-shadow: 0 0 12px rgba(234, 88, 12, 0.22) !important;
-}
-
-/* 2. Multi-Phase Raid Boss Engine (Light Purple Pills) */
-.card:has(img[src="logo-raidboss.png"]) .card-links a {
-  background: rgba(192, 132, 252, 0.16) !important;
-  border-color: #c084fc !important;
-  color: #e9d5ff !important;
-  box-shadow: 0 0 12px rgba(192, 132, 252, 0.22) !important;
-}
-
-/* 3. Swarm Engine (Brown Pills) */
-.card:has(img[src="logo-swarm.png"]) .card-links a {
-  background: rgba(146, 64, 14, 0.22) !important;
-  border-color: #b45309 !important;
-  color: #fcd34d !important;
-  box-shadow: 0 0 12px rgba(146, 64, 14, 0.25) !important;
-}
-
-/* 4. World Radar (Dark Blue Pills) */
-.card:has(img[src="logo-worldradar.png"]) .card-links a {
-  background: rgba(29, 78, 216, 0.22) !important;
-  border-color: #2563eb !important;
-  color: #93c5fd !important;
-  box-shadow: 0 0 12px rgba(29, 78, 216, 0.25) !important;
-}
-
-/* 5. PocketRealm (Pink Pills) */
-.card:has(img[src="logo-pocketrealm.png"]) .card-links a {
-  background: rgba(236, 72, 153, 0.16) !important;
-  border-color: #ec4899 !important;
-  color: #f9a8d4 !important;
-  box-shadow: 0 0 12px rgba(236, 72, 153, 0.22) !important;
-}
-
-/* 6. Eywa's Reach (Cyan Pills) */
-.card:has(img[src="logo-eywas-reach.png"]) .card-links a {
-  background: rgba(0, 240, 255, 0.14) !important;
-  border-color: #00f0ff !important;
-  color: #67e8f9 !important;
-  box-shadow: 0 0 12px rgba(0, 240, 255, 0.22) !important;
-}
-
-/* 7. Stranger Things (Scarlet Pills) */
-.card:has(img[src="logo-stranger-things.png"]) .card-links a {
-  background: rgba(255, 36, 56, 0.16) !important;
-  border-color: #ff2438 !important;
-  color: #fca5a5 !important;
-  box-shadow: 0 0 12px rgba(255, 36, 56, 0.22) !important;
-}
-
-/* 8. Christmas Wonderland Cross-Engine Series (Emerald Pills) */
-.card:has(#cw-active-img) .card-links a {
-  background: rgba(16, 185, 129, 0.16) !important;
-  border-color: #10b981 !important;
-  color: #6ee7b7 !important;
-  box-shadow: 0 0 12px rgba(16, 185, 129, 0.22) !important;
-}
-
-/* 9. Raid Mechanics & Cooldown Trainer (Lime/Gold Pills) */
-.card:has(img[src="logo-raid-trainer.png"]) .card-links a {
-  background: rgba(204, 255, 0, 0.14) !important;
-  border-color: #ccff00 !important;
-  color: #ecfccb !important;
-  box-shadow: 0 0 12px rgba(204, 255, 0, 0.2) !important;
+.disclaimer {
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  margin-top: 0.45rem;
+  opacity: 0.6;
 }
